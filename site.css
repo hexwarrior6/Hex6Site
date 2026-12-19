@@ -1,0 +1,68 @@
+/* Shared by every page: fonts, tokens, site nav, language switch, page transitions. */
+@font-face { font-family: "Site Display"; src: url("fonts/SiteDisplay-Subset.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hex6 Sans"; src: url("fonts/Hex6Sans-Regular.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --ink: #080B0C; --ink-2: #101518; --ink-3: #161D21; --paper: #F7F5EF; --paper-2: #E9E4D8;
+  --orange: #FF6A2B; --slate: #3A4652; --mute: #9AA3AB; --mute-ink: #5B636B;
+  --line-dark: rgb(247 245 239 / .12); --line-dark-2: rgb(247 245 239 / .24); --line-light: rgb(8 11 12 / .16);
+  --sys: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --disp: "Site Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --brand: "Hex6 Sans", system-ui, sans-serif;
+  --pad: clamp(20px, 5vw, 80px);
+  --nav: 60px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body { margin: 0; font-family: var(--sys); color: var(--paper); background: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.micro { font-family: var(--brand); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Keep fallback glyphs the same visual size while the display font loads. */
+.disp, .micro { font-size-adjust: cap-height from-font; }
+
+/* Hide the page for one frame only when a stored English preference still needs applying. */
+.i18n-pending body { visibility: hidden; }
+
+/* ---------- Site nav (identical on every page) ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--ink); border-bottom: 1px solid var(--line-dark); view-transition-name: site-nav; }
+.nav.overlay { position: fixed; inset: 0 0 auto; }
+.nav-row { height: var(--nav); display: flex; align-items: center; gap: 12px; padding-inline: var(--pad); }
+.nav-row > * { flex-shrink: 0; white-space: nowrap; }
+.nav .logo img { height: 22px; width: auto; }
+.nav-slot { flex: 1 0 var(--slot-min, 24px); display: flex; justify-content: center; min-width: 0; }
+.nav:not(.is-wide) .nav-slot { flex: 1 1 0; }
+.nav nav { display: flex; align-items: center; align-self: stretch; }
+.menu-btn, .lang { height: 36px; padding: 0 12px; font: inherit; font-size: 13px; color: var(--paper); background: none; border: 1px solid var(--line-dark-2); cursor: pointer; }
+.lang { font-family: var(--brand); letter-spacing: .06em; min-width: 44px; }
+.menu-btn:hover, .lang:hover { border-color: var(--paper); }
+.site-menu { list-style: none; margin: 0; padding: 0; }
+.site-menu a { display: flex; align-items: center; font-size: 14px; color: var(--paper); }
+.site-menu a[aria-current="page"] { box-shadow: inset 0 -2px var(--orange); }
+/* collapsed: popover below the menu button */
+.menu-btn { anchor-name: --menu-btn; }
+.site-menu[popover] { position: fixed; inset: auto; top: calc(var(--nav) + 6px); top: calc(anchor(--menu-btn bottom) + 6px); right: var(--pad); width: min(80vw, 240px); padding: 6px; background: var(--ink-2); border: 1px solid var(--line-dark-2); color: var(--paper); }
+.site-menu[popover] a { padding: 12px 14px; min-height: 44px; }
+.site-menu[popover] a:hover { background: var(--ink-3); }
+.site-menu[popover] a[aria-current="page"] { box-shadow: inset 3px 0 var(--orange); }
+/* wide: same list inline */
+.nav.is-wide .menu-btn { display: none; }
+.nav.is-wide .site-menu { align-self: stretch; display: flex; gap: clamp(16px, 2.2vw, 32px); padding-inline: 12px; }
+.nav.is-wide .site-menu a { height: 100%; opacity: .72; transition: opacity .2s; }
+.nav.is-wide .site-menu a:hover, .nav.is-wide .site-menu a[aria-current="page"] { opacity: 1; }
+.nav.is-measuring * { transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu[popover] { transition: opacity .16s, translate .16s, display .16s, overlay .16s; transition-behavior: allow-discrete; }
+  @starting-style { .site-menu[popover]:popover-open { opacity: 0; translate: 0 -6px; } }
+}
+
+/* ---------- Page transitions: the nav stays, the page cross-fades ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation-duration: .18s; }
+  ::view-transition-new(root) { animation-duration: .26s; }
+}

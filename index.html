@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN" data-en-doc-title="Hex6 · Explore more. Build a better me.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hex6 · 探索更多，创造更好的自己</title>
+<link rel="preload" href="fonts/SiteDisplay-Subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Hex6Sans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(/[?&]lang=en/.test(location.search)||localStorage.getItem('hex6-lang')==='en')document.documentElement.classList.add('i18n-pending')}catch(e){}</script>
+<link rel="stylesheet" href="site.css">
+<style>
+/* Scene progress: 0 when a scene pins, 1 when it releases. */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+.disp { font-family: var(--disp); font-weight: 400; line-height: 1.06; margin: 0; letter-spacing: -.01em; }
+
+/* ---------- Nav progress (homepage only) ---------- */
+.nav .bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--orange); transform-origin: 0 50%; scale: 0 1; }
+
+/* ---------- Scene engine ---------- */
+.scene { position: relative; }
+.stage { --p: var(--rest, 1); position: relative; min-height: 100svh; overflow: clip; isolation: isolate; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene { height: var(--len, 220svh); view-timeline: --scene block; }
+  .stage { --p: 0; position: sticky; top: 0; height: 100svh; }
+  @supports ((animation-timeline: view()) and (animation-range: contain)) {
+    @keyframes scene-progress { from { --p: 0; } to { --p: 1; } }
+    .stage { animation: scene-progress linear both; animation-timeline: --scene; animation-range: contain 0% contain 100%; }
+  }
+  @supports (animation-timeline: scroll()) {
+    @keyframes page-progress { to { scale: 1 1; } }
+    .nav .bar { animation: page-progress linear both; animation-timeline: scroll(root); }
+  }
+}
+/* segment helper: --t runs 0→1 between --a and --b of the scene progress; --e eases it out */
+.seg { --t: clamp(0, (var(--p) - var(--a, 0)) / (var(--b, 1) - var(--a, 0)), 1); --e: calc(var(--t) * (2 - var(--t))); }
+
+/* ---------- 01 Hero ---------- */
+.s-hero { --len: 260svh; }
+.s-hero .stage { --rest: 0; background: var(--ink); }
+.hero-slab { position: absolute; inset: 0; z-index: -1; background: var(--orange); --a: .1; --b: .5;
+  clip-path: polygon(calc(64% - 92% * var(--e)) 0, 100% 0, 100% 100%, calc(42% - 92% * var(--e)) 100%); }
+.hero-slate { position: absolute; inset: 0; z-index: -1; background: var(--slate); --a: .08; --b: .5;
+  clip-path: polygon(84% 0, 100% 0, 100% 48%, 70% 100%, 60% 100%); translate: calc(var(--e) * 46%) 0; }
+.hero-copy { position: absolute; inset: var(--nav) 0 0; display: grid; align-content: center; gap: 28px; padding-inline: var(--pad); --a: .04; --b: .36;
+  opacity: calc(1 - var(--t)); translate: 0 calc(var(--e) * -12svh); scale: calc(1 - var(--e) * .06); transform-origin: 0 50%; }
+.hero-copy .kicker { color: var(--mute); margin: 0; }
+.hero-copy h1 { font-size: clamp(52px, 9.6vw, 176px); }
+.hero-copy h1 .line { display: block; }
+.hero-copy h1 .accent { color: var(--ink); background: var(--orange); padding: 0 .1em; margin-left: -.1em; }
+.hero-copy p { margin: 0; max-width: 30em; font-size: clamp(15px, 1.3vw, 18px); }
+.hero-copy .en { display: block; margin-top: 8px; color: var(--mute); font-family: var(--brand); font-size: 13px; letter-spacing: .1em; }
+.cue { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; display: grid; justify-items: center; gap: 10px; color: var(--mute); --a: 0; --b: .12; opacity: calc(1 - var(--t)); }
+.cue i { width: 1px; height: 44px; background: currentColor; display: block; }
+.hero-mark { position: absolute; inset: var(--nav) 0 0; display: grid; place-content: center; justify-items: center; gap: 28px; color: var(--ink); --a: .42; --b: .8;
+  opacity: var(--t); scale: calc(1.12 - var(--e) * .12); }
+.hero-mark img { width: min(64vw, 820px); height: auto; }
+.hero-mark p { margin: 0; text-align: center; }
+@media (max-width: 760px) {
+  .hero-copy { align-content: start; padding-top: 12svh; }
+  .hero-slab { clip-path: polygon(0 calc(74% - 120% * var(--e)), 100% calc(56% - 120% * var(--e)), 100% 100%, 0 100%); }
+  .hero-slate { clip-path: polygon(100% 64%, 100% 100%, 46% 100%); }
+}
+
+/* ---------- 02 Manifesto ---------- */
+.s-manifesto { --len: 300svh; }
+.s-manifesto .stage { background: var(--orange); color: var(--ink); display: grid; align-content: center; padding: var(--nav) var(--pad) 0; }
+.manifesto { font-size: clamp(38px, 6.2vw, 112px); max-width: 13em; }
+.manifesto .ln { display: block; --b: calc(var(--a) + .2); opacity: calc(.16 + .84 * var(--t)); }
+.manifesto .mark { color: var(--paper); }
+.s-manifesto .tag { position: absolute; left: var(--pad); bottom: 32px; display: flex; gap: 28px; }
+
+/* ---------- 03 Universe (horizontal) ---------- */
+.s-universe { --len: 560svh; }
+.s-universe .stage { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; padding-top: calc(var(--nav) + clamp(24px, 4svh, 48px)); }
+.u-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-inline: var(--pad); }
+.u-head h2 { font-size: clamp(34px, 4.6vw, 76px); }
+.u-head p { margin: 8px 0 0; color: var(--mute-ink); max-width: 30em; }
+.count { display: flex; align-items: center; gap: 10px; font-family: var(--brand); font-size: clamp(28px, 3vw, 44px); line-height: 1; }
+.count .roll { height: 1em; overflow: clip; }
+.count .roll span { display: block; translate: 0 calc(round(var(--p) * 5, 1) * -1em); transition: translate .35s cubic-bezier(.25, 1, .5, 1); }
+.count small { color: var(--mute-ink); font-size: .5em; }
+.u-view { align-self: center; overflow: clip; padding-block: 3svh; }
+.u-track { display: flex; gap: clamp(12px, 1.6vw, 24px); width: max-content; padding-inline: var(--pad); translate: calc(var(--p) * (-100% + 100vw)) 0; }
+.panel { position: relative; overflow: clip; isolation: isolate; width: min(56vw, 820px); height: min(60svh, 620px); display: grid; grid-template-rows: auto 1fr auto; padding: clamp(22px, 3vw, 44px); }
+.panel .ghost { position: absolute; right: -2%; bottom: -10%; z-index: -1; font-family: var(--brand); font-size: clamp(180px, 24vw, 380px); line-height: 1; opacity: .07; translate: calc(var(--p) * 22%) 0; }
+.panel .top { display: flex; justify-content: space-between; }
+.panel h3 { align-self: end; font-family: var(--disp); font-weight: 400; font-size: clamp(52px, 7vw, 120px); line-height: 1; margin: 0 0 16px; }
+.panel p { margin: 0; max-width: 30em; font-size: clamp(14px, 1.2vw, 17px); opacity: .82; }
+.panel ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 18px 0 0; font-size: 13px; }
+.panel li { padding: 4px 10px; border: 1px solid currentColor; }
+.panel .go { justify-self: start; margin-top: 24px; }
+.pn-1 { background: var(--ink); color: var(--paper); }
+.pn-2 { background: var(--orange); color: var(--ink); }
+.pn-3 { background: var(--slate); color: var(--paper); }
+.pn-4 { background: var(--paper-2); color: var(--ink); }
+.pn-5 { background: var(--ink) url("assets/mountain-road.jpg") center/cover; color: var(--paper); }
+.pn-5::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(8 11 12 / .5), rgb(8 11 12 / 0) 34% 46%, rgb(8 11 12 / .74)); }
+.pn-6 { background: linear-gradient(118deg, var(--ink) 0 56%, var(--orange) 56%); color: var(--paper); }
+.pn-6 .sw { display: flex; gap: 8px; margin-top: 18px; }
+.pn-6 .sw b { width: 34px; height: 34px; outline: 1px solid var(--line-dark); }
+.u-foot { display: flex; align-items: center; gap: 20px; padding: 0 var(--pad) clamp(20px, 4svh, 40px); }
+.u-foot .rail { flex: 1; height: 2px; background: var(--line-light); }
+.u-foot .rail i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; scale: max(var(--p), .02) 1; }
+@media (max-width: 760px) { .panel { width: 84vw; height: 58svh; } .u-head { flex-direction: column; align-items: start; } .count { display: none; } }
+
+/* ---------- 04 Works (zoom to full-bleed) ---------- */
+.s-work { --len: 240svh; }
+.s-work .stage { background: var(--ink); }
+.w-label { position: absolute; top: calc(var(--nav) + 4svh); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; color: var(--mute); }
+.w-frame { position: absolute; inset: 0; --a: 0; --b: .48;
+  clip-path: inset(calc((1 - var(--e)) * 24svh + var(--nav) * (1 - var(--e))) calc((1 - var(--e)) * 18vw) calc((1 - var(--e)) * 14svh)); }
+.w-visual { position: absolute; top: 50%; left: 50%; width: min(52vw, 760px); aspect-ratio: 16 / 10; --a: .32; --b: .78;
+  translate: calc(-50% + var(--e) * 20vw) calc(-46% + var(--e) * 2svh); scale: calc(1.06 - var(--e) * .1); }
+.w-copy { position: absolute; left: var(--pad); top: 50%; translate: 0 calc(-50% + (1 - var(--e)) * 6svh); max-width: min(40vw, 560px); --a: .46; --b: .8; opacity: var(--t); }
+.w-copy .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.w-copy h3 { font-family: var(--disp); font-weight: 400; font-size: clamp(48px, 6.4vw, 112px); line-height: 1; margin: 18px 0 16px; }
+.w-copy p { margin: 0; font-size: clamp(15px, 1.3vw, 19px); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; min-height: 44px; font-size: 14px; border: 1px solid currentColor; }
+.btn.solid { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+.wk-1 .w-frame { background: var(--paper); color: var(--ink); }
+.wk-2 .w-frame { background: var(--slate); color: var(--paper); }
+.wk-3 .w-frame { background: var(--orange); color: var(--ink); }
+.wk-3 .btn.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* visuals: geometric stand-ins for product screenshots */
+.mail { width: 100%; height: 100%; background: var(--ink); padding: 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 4%; clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%); }
+.mail .pane { display: grid; align-content: start; gap: 9%; padding: 8%; background: var(--paper-2); }
+.mail .pane.tr { background: var(--ink-2); outline: 1px solid var(--line-dark); }
+.mail .pane i { display: block; height: 7px; background: var(--slate); transform-origin: 0 50%; }
+.mail .pane.tr i { background: var(--orange); --b: calc(var(--a) + .08); scale: var(--t) 1; }
+.mars { width: 100%; height: 100%; position: relative; }
+.mars .ter { position: absolute; inset: 0; background: repeating-linear-gradient(-28deg, rgb(247 245 239 / .07) 0 2px, transparent 2px 22px), linear-gradient(160deg, #56636F, #262E36); clip-path: polygon(0 34%, 22% 14%, 46% 36%, 74% 6%, 100% 24%, 100% 100%, 0 100%); }
+.mars svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mars path { --a: .1; --b: .9; stroke-dasharray: 1px 1px; stroke-dashoffset: calc((1 - var(--t)) * 1px); }
+.mars rect { --a: .85; --b: .95; opacity: var(--t); }
+.op { width: 100%; height: 100%; position: relative; border: 1px solid var(--ink); }
+.op b { position: absolute; left: 6%; top: 4%; font-family: var(--brand); font-weight: 400; font-size: clamp(90px, 13vw, 220px); line-height: 1; --a: .2; --b: .7; letter-spacing: calc((1 - var(--e)) * .2em); }
+.op i { position: absolute; right: 7%; height: 6%; background: var(--ink); transform-origin: 100% 50%; width: 40%; --b: calc(var(--a) + .12); scale: var(--e) 1; }
+@media (max-width: 760px) {
+  .w-frame { clip-path: inset(calc((1 - var(--e)) * 26svh + var(--nav) * (1 - var(--e))) calc((1 - var(--e)) * 8vw) calc((1 - var(--e)) * 18svh)); }
+  .w-visual { width: 84vw; translate: -50% calc(-46% - var(--e) * 18svh); }
+  .w-copy { top: auto; bottom: 8svh; right: var(--pad); max-width: none; translate: 0 calc((1 - var(--e)) * 6svh); }
+}
+
+/* ---------- 05 Feed ---------- */
+.feed { padding: clamp(96px, 14svh, 160px) var(--pad) clamp(80px, 12svh, 140px); background: var(--ink); }
+.feed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
+.feed-head h2 { font-size: clamp(40px, 5.6vw, 92px); }
+.feed-head p { margin: 10px 0 0; color: var(--mute); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 13px; min-height: 40px; padding: 8px 16px; color: var(--paper); background: none; border: 1px solid var(--line-dark); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.rows { border-top: 1px solid var(--line-dark); }
+.row { position: relative; display: grid; grid-template-columns: 110px 96px 1fr auto; gap: 16px 28px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line-dark); isolation: isolate; }
+.row::before { content: ""; position: absolute; inset: 0 calc(var(--pad) * -1); z-index: -1; background: var(--orange); clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.25, 1, .5, 1); }
+.row:hover, .row:focus-visible { color: var(--ink); }
+.row:hover::before, .row:focus-visible::before { clip-path: inset(0 0 0 0); }
+.row time, .row .type { font-family: var(--brand); font-size: 13px; letter-spacing: .08em; color: var(--mute); }
+.row:hover time, .row:hover .type, .row:focus-visible time, .row:focus-visible .type { color: var(--ink); }
+.row h4 { font-family: var(--disp); font-weight: 400; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; margin: 0; }
+.row h4 small { display: block; margin-top: 6px; font-family: var(--sys); font-size: 14px; opacity: .7; }
+.row .arrow { font-size: 22px; transition: translate .3s; }
+.row:hover .arrow { translate: 6px -6px; }
+@media (max-width: 640px) { .row { grid-template-columns: auto 1fr auto; } .row time { grid-column: 1; } .row .type { grid-column: 2; } .row h4 { grid-column: 1 / -1; grid-row: 2; } .row .arrow { grid-row: 1; grid-column: 3; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes rise { from { opacity: 0; translate: 0 40px; } }
+    .row, .feed-head { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+
+/* ---------- 06 End ---------- */
+.s-end { --len: 220svh; }
+.s-end .stage { background: var(--ink); color: var(--ink); }
+.end-wipe { position: absolute; inset: 0; z-index: -1; background: var(--orange); --a: 0; --b: .3;
+  clip-path: polygon(0 calc(100% - 130% * var(--e)), 100% calc(130% - 130% * var(--e)), 100% 100%, 0 100%); }
+.end-copy { position: absolute; top: calc(var(--nav) + 12svh); left: var(--pad); right: var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; --a: .22; --b: .48; opacity: var(--t); translate: 0 calc((1 - var(--e)) * 8svh); }
+.end-copy h2 { font-size: clamp(48px, 8vw, 140px); }
+.end-copy .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font-size: 15px; }
+.end-copy .btn.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.end-mark { position: absolute; left: var(--pad); right: var(--pad); bottom: 7svh; --a: .4; --b: .9; translate: 0 calc((1 - var(--e)) * 70%); opacity: calc(.2 + var(--t) * .8); }
+.end-mark img { width: 100%; height: auto; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 18px var(--pad); background: var(--orange); color: var(--ink); font-size: 12px; border-top: 1px solid rgb(8 11 12 / .25); }
+
+/* ---------- Load-in for the first screen ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes wipe { from { clip-path: polygon(0 0, 0 0, -12% 100%, -12% 100%); } to { clip-path: polygon(0 0, 112% 0, 100% 100%, -12% 100%); } }
+  .hero-copy h1 .line { animation: wipe 1.05s cubic-bezier(.25, 1, .5, 1) backwards; }
+  .hero-copy h1 .line + .line { animation-delay: .16s; }
+}
+</style>
+</head>
+<body>
+<header class="nav overlay">
+  <div class="nav-row">
+    <a class="logo" href="./" aria-label="Hex6 首页" data-en-aria-label="Hex6 home"><img src="assets/wordmark.svg" alt="Hex6" width="68" height="22"></a>
+    <div class="nav-slot"></div>
+    <nav aria-label="主导航" data-en-aria-label="Main">
+      <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu" data-en="Menu">菜单</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="./#universe" data-en="Sectors">星区</a></li>
+        <li><a href="./#works" data-en="Work">作品</a></li>
+        <li><a href="./#feed" data-en="Latest">动态</a></li>
+        <li><a href="./#contact" data-en="Contact">联系</a></li>
+        <li><a href="go.html" data-en="Go">导航</a></li>
+      </ul>
+    </nav>
+    <button class="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+  </div>
+  <span class="bar" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+  <section class="scene s-hero" aria-labelledby="hero-title">
+    <div class="stage">
+      <div class="hero-slab seg" aria-hidden="true"></div>
+      <div class="hero-slate seg" aria-hidden="true"></div>
+      <div class="hero-copy seg">
+        <p class="kicker micro">Hex6 Universe · hexwarrior6.top</p>
+        <h1 id="hero-title" class="disp" data-en='<span class="line">Explore more.</span><span class="line">Build a <span class="accent">better</span> me.</span>'><span class="line">探索更多，</span><span class="line">创造<span class="accent">更好的</span>自己。</span></h1>
+        <p data-en='The tools, apps, writing, film and design system I have made, all in one place.<span class="en">探索更多，创造更好的自己。</span>'>这里收着我做过的工具、应用、文章、影像和设计系统。<span class="en">EXPLORE MORE. BUILD A BETTER ME.</span></p>
+      </div>
+      <div class="cue seg micro" aria-hidden="true"><i></i>Scroll</div>
+      <div class="hero-mark seg" aria-hidden="true">
+        <img src="assets/wordmark-mono-dark.svg" alt="" width="930" height="300">
+        <p class="micro">Six sectors · One starting point</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene s-manifesto" aria-label="自我介绍" data-en-aria-label="About">
+    <div class="stage">
+      <p class="manifesto disp">
+        <span class="ln seg" style="--a:.02" data-en="I write code and build tools,">我写代码，做工具，</span>
+        <span class="ln seg" style="--a:.22" data-en="take photos and edit videos,">拍照片，剪视频，</span>
+        <span class="ln seg" style="--a:.42" data-en="and design a visual system of my own.">也给自己设计一套视觉系统。</span>
+        <span class="ln seg" style="--a:.62" data-en='They all start from <span class="mark">the same place</span>.'>它们都从<span class="mark">同一个起点</span>出发。</span>
+      </p>
+      <div class="tag micro"><span>02 / About</span><span>Explore more</span></div>
+    </div>
+  </section>
+
+  <section id="universe" class="scene s-universe" aria-labelledby="u-title">
+    <div class="stage">
+      <div class="u-head">
+        <div><h2 id="u-title" class="disp" data-en="Six sectors. One starting point.">六个星区，一个起点。</h2><p data-en="The 6 in Hex6 stands for these six ways in.">Hex6 的 6，就是这里的六个入口。</p></div>
+        <div class="count" aria-hidden="true"><span class="roll"><span>01<br>02<br>03<br>04<br>05<br>06</span></span><small>/ 06</small></div>
+      </div>
+      <div class="u-view">
+        <div class="u-track">
+          <a class="panel pn-1" href="go.html#tools"><span class="ghost" aria-hidden="true">01</span><div class="top micro"><span>01 · Tools</span><span>↗</span></div>
+            <h3 data-en="Tools">工具站</h3><div><p data-en="Small tools that run right in the browser.">打开浏览器就能用的小工具。</p><ul><li>Danmu Deck</li><li data-en="Schedule Roast">课表值得上么</li><li>ONI Tools</li><li>SPEED</li></ul></div></a>
+          <a class="panel pn-2" href="go.html#apps"><span class="ghost" aria-hidden="true">02</span><div class="top micro"><span>02 · Apps</span><span>↗</span></div>
+            <h3 data-en="Apps">应用</h3><div><p data-en="Native macOS apps, CLI tools and Flutter components.">macOS 原生应用、命令行工具和 Flutter 组件。</p><ul><li>Mailingo</li><li>hexsnap</li><li>text_counter</li></ul></div></a>
+          <a class="panel pn-3" href="go.html#work"><span class="ghost" aria-hidden="true">03</span><div class="top micro"><span>03 · Work</span><span>↗</span></div>
+            <h3 data-en="Work">作品与比赛</h3><div><p data-en="Hackathons, course projects and complete product prototypes.">黑客松、课程项目和完整的产品原型。</p><ul><li>NASA Space Apps</li><li>BuildLah</li><li>EE6008</li></ul></div></a>
+          <a class="panel pn-4" href="go.html#read"><span class="ghost" aria-hidden="true">04</span><div class="top micro"><span>04 · Blog</span><span>↗</span></div>
+            <h3 data-en="Blog">博客</h3><div><p data-en="Tech notes, course logs and everyday writing.">技术笔记、课程记录和生活随笔。</p><ul><li>blog.hexwarrior6.top</li></ul></div></a>
+          <a class="panel pn-5" href="#"><span class="ghost" aria-hidden="true">05</span><div class="top micro"><span>05 · Film</span><span>↗</span></div>
+            <h3 data-en="Film">影像</h3><div><p data-en="Photography and vlogs. Sample photo from Unsplash.">摄影与 Vlog。示例照片来自 Unsplash。</p></div></a>
+          <a class="panel pn-6" href="#"><span class="ghost" aria-hidden="true">06</span><div class="top micro"><span>06 · Design</span><span>↗</span></div>
+            <h3 data-en="Design">设计系统</h3><div><p data-en="Hex6 VI and the Cut Frost components. This site is their specimen.">Hex6 VI 与 Cut Frost 组件库，这个网站本身就是它的样张。</p><div class="sw" aria-hidden="true"><b style="background:#080B0C"></b><b style="background:#F7F5EF"></b><b style="background:#FF6A2B"></b><b style="background:#3A4652"></b></div></div></a>
+        </div>
+      </div>
+      <div class="u-foot micro" aria-hidden="true"><span>Tools</span><span class="rail"><i></i></span><span>Design</span></div>
+    </div>
+  </section>
+
+  <div id="works">
+    <section class="scene s-work wk-1" aria-labelledby="w1">
+      <div class="stage">
+        <div class="w-label micro" aria-hidden="true"><span>Selected work</span><span>01 / 03</span></div>
+        <div class="w-frame seg">
+          <div class="w-visual seg" aria-hidden="true"><div class="mail">
+            <div class="pane"><i style="width:92%"></i><i style="width:76%"></i><i style="width:84%"></i><i style="width:60%"></i><i style="width:88%"></i></div>
+            <div class="pane tr"><i class="seg" style="width:90%;--a:.5"></i><i class="seg" style="width:72%;--a:.58"></i><i class="seg" style="width:86%;--a:.66"></i><i class="seg" style="width:58%;--a:.74"></i><i class="seg" style="width:84%;--a:.82"></i></div>
+          </div></div>
+          <div class="w-copy seg">
+            <div class="meta micro"><span>macOS App</span><span>Swift</span><span>Open source</span></div>
+            <h3 id="w1">Mailingo</h3>
+            <p data-en="A translation window beside Apple Mail that mirrors the original layout line by line.">Apple Mail 旁边的翻译窗口，原文和译文按同样的版式一一对照。</p>
+            <div class="actions"><a class="btn solid" href="#" data-en="Learn more ↗">了解 ↗</a><a class="btn" href="#">GitHub</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene s-work wk-2" aria-labelledby="w2">
+      <div class="stage">
+        <div class="w-label micro" aria-hidden="true"><span>Selected work</span><span>02 / 03</span></div>
+        <div class="w-frame seg">
+          <div class="w-visual seg" aria-hidden="true"><div class="mars"><div class="ter"></div>
+            <svg viewBox="0 0 400 250" preserveAspectRatio="none"><path class="seg" pathLength="1" d="M20 220 H150 L220 128 H372" fill="none" stroke="#FF6A2B" stroke-width="4"/><rect class="seg" x="364" y="120" width="16" height="16" fill="#FF6A2B"/></svg></div></div>
+          <div class="w-copy seg">
+            <div class="meta micro"><span>NASA Space Apps 2026</span><span>Web</span></div>
+            <h3 id="w2">Mars Survival Guide</h3>
+            <p data-en="Plan Mars walks on real NASA terrain and simulate the whole mission.">在真实的 NASA 火星地形上规划出舱行走，并模拟整个任务。</p>
+            <div class="actions"><a class="btn solid" href="#" data-en="Open ↗">打开 ↗</a><a class="btn" href="#">GitHub</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene s-work wk-3" aria-labelledby="w3">
+      <div class="stage">
+        <div class="w-label micro" aria-hidden="true"><span>Selected work</span><span>03 / 03</span></div>
+        <div class="w-frame seg">
+          <div class="w-visual seg" aria-hidden="true"><div class="op"><b class="seg">999</b><i class="seg" style="bottom:12%;--a:.5"></i><i class="seg" style="bottom:24%;--a:.58"></i><i class="seg" style="bottom:36%;--a:.66"></i></div></div>
+          <div class="w-copy seg">
+            <div class="meta micro"><span>AI Game</span><span>Singapore</span></div>
+            <h3 id="w3">999 Operator SG</h3>
+            <p data-en="An AI emergency-dispatch simulation game set in Singapore.">以新加坡为背景的 AI 急救调度模拟游戏。</p>
+            <div class="actions"><a class="btn solid" href="#" data-en="Play ↗">开始玩 ↗</a><a class="btn" href="#">GitHub</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="feed" class="feed" aria-labelledby="feed-title">
+    <div class="feed-head">
+      <div><h2 id="feed-title" class="disp" data-en="Latest">最近在做</h2><p data-en="Posts, releases, film and design updates by date. Sample content below.">博客、发布、影像和设计更新按时间排列。以下为示意内容。</p></div>
+      <div class="chips" role="group" aria-label="按类型筛选" data-en-aria-label="Filter by type"><button class="chip" type="button" aria-pressed="true" data-en="All">全部</button><button class="chip" type="button" aria-pressed="false" data-en="Blog">博客</button><button class="chip" type="button" aria-pressed="false" data-en="Releases">发布</button><button class="chip" type="button" aria-pressed="false" data-en="Film">影像</button><button class="chip" type="button" aria-pressed="false" data-en="Work">作品</button></div>
+    </div>
+    <div class="rows">
+      <a class="row" href="#"><time>2026.12</time><span class="type" data-en="Release">发布</span><h4 data-en="Cut Frost Web UI 0.2.0<small>@hexwarrior6/web-ui, native HTML, CSS and ES module components</small>">Cut Frost Web UI 0.2.0<small>@hexwarrior6/web-ui，原生 HTML、CSS 和 ES 模块组件库</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="#"><time>2026.12</time><span class="type" data-en="Design">设计</span><h4 data-en="Hex6 VI 0.3.0: five motion roles<small>Cover, title, chapter, label and sign-off</small>">Hex6 VI 0.3.0：五种动效角色<small>封面、主标题、章节、信息小标题和片尾署名</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="#"><time>2026.11</time><span class="type" data-en="Work">作品</span><h4 data-en="CareDelta<small>A source-backed clinical change radar for safer handoffs</small>">CareDelta<small>有出处可查的临床变更雷达，让交接班更安全</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="#"><time>2026.11</time><span class="type" data-en="Film">影像</span><h4 data-en="Slowly, along the mountain road<small>Vlog · sample title</small>">沿着山路，慢慢走<small>Vlog · 示意标题</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="#"><time>2026.10</time><span class="type" data-en="Blog">博客</span><h4 data-en="Blog post title<small>Synced from the Chirpy blog RSS</small>">博客文章标题<small>从 Chirpy 博客的 RSS 同步</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="#"><time>2026.09</time><span class="type" data-en="Tool">工具</span><h4 data-en="Danmu Deck<small>A DPlayer-based player that reads XML danmaku files</small>">Danmu Deck<small>基于 DPlayer 的弹幕播放器，可以直接播放 XML 弹幕文件</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section id="contact" class="scene s-end" aria-labelledby="end-title">
+    <div class="stage">
+      <div class="end-wipe seg" aria-hidden="true"></div>
+      <div class="end-copy seg">
+        <div><h2 id="end-title" class="disp" data-en="Let&#39;s make something.">一起做点什么？</h2><div class="links"><a href="#">GitHub</a><a href="#" data-en="Email">邮箱</a><a href="#">Bilibili</a><a href="#">RSS</a></div></div>
+        <a class="btn solid" href="#" data-en="Get in touch ↗">联系我 ↗</a>
+      </div>
+      <div class="end-mark seg"><img src="assets/wordmark-mono-dark.svg" alt="Hex6" width="930" height="300"></div>
+    </div>
+  </section>
+</main>
+<footer class="legal"><span>© 2026 Hex6</span><span class="micro">Explore more. Build a better me.</span></footer>
+
+<script>
+  // Filter chips (visual only in this concept).
+  for (const g of document.querySelectorAll('.chips')) g.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    for (const c of g.querySelectorAll('.chip')) c.setAttribute('aria-pressed', String(c === b));
+  });
+  // Fallback for browsers without scroll-driven animations: drive --p from scroll position.
+  if (!CSS.supports('(animation-timeline: view()) and (animation-range: contain)') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const scenes = [...document.querySelectorAll('.scene')].map(s => [s, s.querySelector('.stage')]);
+    const bar = document.querySelector('.nav .bar');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      for (const [s, st] of scenes) {
+        const r = s.getBoundingClientRect();
+        st.style.setProperty('--p', Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))).toFixed(4));
+      }
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.scale = `${max > 0 ? scrollY / max : 0} 1`;
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>
+<script src="site.js"></script>
+</body>
+</html>
