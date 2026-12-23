@@ -7,7 +7,9 @@
 <link rel="preload" href="fonts/SiteDisplay-Subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Hex6Sans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(/[?&]lang=en/.test(location.search)||localStorage.getItem('hex6-lang')==='en')document.documentElement.classList.add('i18n-pending')}catch(e){}</script>
+<link rel="stylesheet" href="vendor/hex6-ui/style.css">
 <link rel="stylesheet" href="site.css">
+<link rel="modulepreload" href="vendor/hex6-ui/index.js">
 <style>
 /* Scene progress: 0 when a scene pins, 1 when it releases. */
 @property --p { syntax: "<number>"; inherits: true; initial-value: 1; }
@@ -37,7 +39,7 @@
 
 /* ---------- 01 Hero ---------- */
 .s-hero { --len: 260svh; }
-.s-hero .stage { --rest: 0; background: var(--ink); }
+.s-hero .stage { --rest: 0; background: var(--ink-1); }
 .hero-slab { position: absolute; inset: 0; z-index: -1; background: var(--orange); --a: .1; --b: .5;
   clip-path: polygon(calc(64% - 92% * var(--e)) 0, 100% 0, 100% 100%, calc(42% - 92% * var(--e)) 100%); }
 .hero-slate { position: absolute; inset: 0; z-index: -1; background: var(--slate); --a: .08; --b: .5;
@@ -47,12 +49,12 @@
 .hero-copy .kicker { color: var(--mute); margin: 0; }
 .hero-copy h1 { font-size: clamp(52px, 9.6vw, 176px); }
 .hero-copy h1 .line { display: block; }
-.hero-copy h1 .accent { color: var(--ink); background: var(--orange); padding: 0 .1em; margin-left: -.1em; }
+.hero-copy h1 .accent { color: var(--ink-1); background: var(--orange); padding: 0 .1em; margin-left: -.1em; }
 .hero-copy p { margin: 0; max-width: 30em; font-size: clamp(15px, 1.3vw, 18px); }
 .hero-copy .en { display: block; margin-top: 8px; color: var(--mute); font-family: var(--brand); font-size: 13px; letter-spacing: .1em; }
 .cue { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; display: grid; justify-items: center; gap: 10px; color: var(--mute); --a: 0; --b: .12; opacity: calc(1 - var(--t)); }
 .cue i { width: 1px; height: 44px; background: currentColor; display: block; }
-.hero-mark { position: absolute; inset: var(--nav) 0 0; display: grid; place-content: center; justify-items: center; gap: 28px; color: var(--ink); --a: .42; --b: .8;
+.hero-mark { position: absolute; inset: var(--nav) 0 0; display: grid; place-content: center; justify-items: center; gap: 28px; color: var(--ink-1); --a: .42; --b: .8;
   opacity: var(--t); scale: calc(1.12 - var(--e) * .12); }
 .hero-mark img { width: min(64vw, 820px); height: auto; }
 .hero-mark p { margin: 0; text-align: center; }
@@ -64,7 +66,7 @@
 
 /* ---------- 02 Manifesto ---------- */
 .s-manifesto { --len: 300svh; }
-.s-manifesto .stage { background: var(--orange); color: var(--ink); display: grid; align-content: center; padding: var(--nav) var(--pad) 0; }
+.s-manifesto .stage { background: var(--orange); color: var(--ink-1); display: grid; align-content: center; padding: var(--nav) var(--pad) 0; }
 .manifesto { font-size: clamp(38px, 6.2vw, 112px); max-width: 13em; }
 .manifesto .ln { display: block; --b: calc(var(--a) + .2); opacity: calc(.16 + .84 * var(--t)); }
 .manifesto .mark { color: var(--paper); }
@@ -72,7 +74,7 @@
 
 /* ---------- 03 Universe (horizontal) ---------- */
 .s-universe { --len: 560svh; }
-.s-universe .stage { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; padding-top: calc(var(--nav) + clamp(24px, 4svh, 48px)); }
+.s-universe .stage { background: var(--paper); color: var(--ink-1); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; padding-top: calc(var(--nav) + clamp(24px, 4svh, 48px)); }
 .u-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-inline: var(--pad); }
 .u-head h2 { font-size: clamp(34px, 4.6vw, 76px); }
 .u-head p { margin: 8px 0 0; color: var(--mute-ink); max-width: 30em; }
@@ -87,26 +89,25 @@
 .panel .top { display: flex; justify-content: space-between; }
 .panel h3 { align-self: end; font-family: var(--disp); font-weight: 400; font-size: clamp(52px, 7vw, 120px); line-height: 1; margin: 0 0 16px; }
 .panel p { margin: 0; max-width: 30em; font-size: clamp(14px, 1.2vw, 17px); opacity: .82; }
-.panel ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 18px 0 0; font-size: 13px; }
-.panel li { padding: 4px 10px; border: 1px solid currentColor; }
+.panel .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 18px 0 0; }
 .panel .go { justify-self: start; margin-top: 24px; }
-.pn-1 { background: var(--ink); color: var(--paper); }
-.pn-2 { background: var(--orange); color: var(--ink); }
+.pn-1 { background: var(--ink-1); color: var(--paper); }
+.pn-2 { background: var(--orange); color: var(--ink-1); }
 .pn-3 { background: var(--slate); color: var(--paper); }
-.pn-4 { background: var(--paper-2); color: var(--ink); }
-.pn-5 { background: var(--ink) url("assets/mountain-road.jpg") center/cover; color: var(--paper); }
+.pn-4 { background: var(--paper-2); color: var(--ink-1); }
+.pn-5 { background: var(--ink-1) url("assets/mountain-road.jpg") center/cover; color: var(--paper); }
 .pn-5::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(8 11 12 / .5), rgb(8 11 12 / 0) 34% 46%, rgb(8 11 12 / .74)); }
-.pn-6 { background: linear-gradient(118deg, var(--ink) 0 56%, var(--orange) 56%); color: var(--paper); }
+.pn-6 { background: linear-gradient(118deg, var(--ink-1) 0 56%, var(--orange) 56%); color: var(--paper); }
 .pn-6 .sw { display: flex; gap: 8px; margin-top: 18px; }
 .pn-6 .sw b { width: 34px; height: 34px; outline: 1px solid var(--line-dark); }
 .u-foot { display: flex; align-items: center; gap: 20px; padding: 0 var(--pad) clamp(20px, 4svh, 40px); }
 .u-foot .rail { flex: 1; height: 2px; background: var(--line-light); }
-.u-foot .rail i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; scale: max(var(--p), .02) 1; }
+.u-foot .rail i { display: block; height: 100%; background: var(--ink-1); transform-origin: 0 50%; scale: max(var(--p), .02) 1; }
 @media (max-width: 760px) { .panel { width: 84vw; height: 58svh; } .u-head { flex-direction: column; align-items: start; } .count { display: none; } }
 
 /* ---------- 04 Works (zoom to full-bleed) ---------- */
 .s-work { --len: 240svh; }
-.s-work .stage { background: var(--ink); }
+.s-work .stage { background: var(--ink-1); }
 .w-label { position: absolute; top: calc(var(--nav) + 4svh); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; color: var(--mute); }
 .w-frame { position: absolute; inset: 0; --a: 0; --b: .48;
   clip-path: inset(calc((1 - var(--e)) * 24svh + var(--nav) * (1 - var(--e))) calc((1 - var(--e)) * 18vw) calc((1 - var(--e)) * 14svh)); }
@@ -117,14 +118,14 @@
 .w-copy h3 { font-family: var(--disp); font-weight: 400; font-size: clamp(48px, 6.4vw, 112px); line-height: 1; margin: 18px 0 16px; }
 .w-copy p { margin: 0; font-size: clamp(15px, 1.3vw, 19px); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; min-height: 44px; font-size: 14px; border: 1px solid currentColor; }
-.btn.solid { background: var(--orange); color: var(--ink); border-color: var(--orange); }
-.wk-1 .w-frame { background: var(--paper); color: var(--ink); }
+/* On orange scenes the action's orange cap would vanish: switch the accent to ink and keep the arrow light. */
+.hx.on-orange { --hx-accent: var(--ink-1); }
+.hx.on-orange .action svg { color: var(--paper); }
+.wk-1 .w-frame { background: var(--paper); color: var(--ink-1); }
 .wk-2 .w-frame { background: var(--slate); color: var(--paper); }
-.wk-3 .w-frame { background: var(--orange); color: var(--ink); }
-.wk-3 .btn.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.wk-3 .w-frame { background: var(--orange); color: var(--ink-1); }
 /* visuals: geometric stand-ins for product screenshots */
-.mail { width: 100%; height: 100%; background: var(--ink); padding: 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 4%; clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%); }
+.mail { width: 100%; height: 100%; background: var(--ink-1); padding: 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 4%; clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%); }
 .mail .pane { display: grid; align-content: start; gap: 9%; padding: 8%; background: var(--paper-2); }
 .mail .pane.tr { background: var(--ink-2); outline: 1px solid var(--line-dark); }
 .mail .pane i { display: block; height: 7px; background: var(--slate); transform-origin: 0 50%; }
@@ -134,9 +135,9 @@
 .mars svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .mars path { --a: .1; --b: .9; stroke-dasharray: 1px 1px; stroke-dashoffset: calc((1 - var(--t)) * 1px); }
 .mars rect { --a: .85; --b: .95; opacity: var(--t); }
-.op { width: 100%; height: 100%; position: relative; border: 1px solid var(--ink); }
+.op { width: 100%; height: 100%; position: relative; border: 1px solid var(--ink-1); }
 .op b { position: absolute; left: 6%; top: 4%; font-family: var(--brand); font-weight: 400; font-size: clamp(90px, 13vw, 220px); line-height: 1; --a: .2; --b: .7; letter-spacing: calc((1 - var(--e)) * .2em); }
-.op i { position: absolute; right: 7%; height: 6%; background: var(--ink); transform-origin: 100% 50%; width: 40%; --b: calc(var(--a) + .12); scale: var(--e) 1; }
+.op i { position: absolute; right: 7%; height: 6%; background: var(--ink-1); transform-origin: 100% 50%; width: 40%; --b: calc(var(--a) + .12); scale: var(--e) 1; }
 @media (max-width: 760px) {
   .w-frame { clip-path: inset(calc((1 - var(--e)) * 26svh + var(--nav) * (1 - var(--e))) calc((1 - var(--e)) * 8vw) calc((1 - var(--e)) * 18svh)); }
   .w-visual { width: 84vw; translate: -50% calc(-46% - var(--e) * 18svh); }
@@ -144,25 +145,25 @@
 }
 
 /* ---------- 05 Feed ---------- */
-.feed { padding: clamp(96px, 14svh, 160px) var(--pad) clamp(80px, 12svh, 140px); background: var(--ink); }
+.feed { padding: clamp(96px, 14svh, 160px) var(--pad) clamp(80px, 12svh, 140px); background: var(--ink-1); }
 .feed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
 .feed-head h2 { font-size: clamp(40px, 5.6vw, 92px); }
 .feed-head p { margin: 10px 0 0; color: var(--mute); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { font: inherit; font-size: 13px; min-height: 40px; padding: 8px 16px; color: var(--paper); background: none; border: 1px solid var(--line-dark); cursor: pointer; }
-.chip[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.feed-head .strip { width: min(100%, 480px); }
 .rows { border-top: 1px solid var(--line-dark); }
-.row { position: relative; display: grid; grid-template-columns: 110px 96px 1fr auto; gap: 16px 28px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line-dark); isolation: isolate; }
+/* Cut Frost .row, laid out as a dated grid. The orange wipe on hover is the homepage's own. */
+.feed .row { display: grid; grid-template-columns: 110px 96px 1fr auto; gap: 16px 28px; align-items: baseline; padding: 26px 0; font-size: inherit; isolation: isolate; position: relative; }
 .row::before { content: ""; position: absolute; inset: 0 calc(var(--pad) * -1); z-index: -1; background: var(--orange); clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.25, 1, .5, 1); }
-.row:hover, .row:focus-visible { color: var(--ink); }
+.row:hover, .row:focus-visible { color: var(--ink-1); }
 .row:hover::before, .row:focus-visible::before { clip-path: inset(0 0 0 0); }
 .row time, .row .type { font-family: var(--brand); font-size: 13px; letter-spacing: .08em; color: var(--mute); }
-.row:hover time, .row:hover .type, .row:focus-visible time, .row:focus-visible .type { color: var(--ink); }
+.row:hover time, .row:hover .type, .row:focus-visible time, .row:focus-visible .type { color: var(--ink-1); }
 .row h4 { font-family: var(--disp); font-weight: 400; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; margin: 0; }
-.row h4 small { display: block; margin-top: 6px; font-family: var(--sys); font-size: 14px; opacity: .7; }
+.row h4 small { margin-top: 6px; font-family: var(--sys); font-size: 14px; }
+.row:hover h4 small, .row:focus-visible h4 small { color: inherit; }
 .row .arrow { font-size: 22px; transition: translate .3s; }
 .row:hover .arrow { translate: 6px -6px; }
-@media (max-width: 640px) { .row { grid-template-columns: auto 1fr auto; } .row time { grid-column: 1; } .row .type { grid-column: 2; } .row h4 { grid-column: 1 / -1; grid-row: 2; } .row .arrow { grid-row: 1; grid-column: 3; } }
+@media (max-width: 640px) { .feed .row { grid-template-columns: auto 1fr auto; } .row time { grid-column: 1; } .row .type { grid-column: 2; } .row h4 { grid-column: 1 / -1; grid-row: 2; } .row .arrow { grid-row: 1; grid-column: 3; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes rise { from { opacity: 0; translate: 0 40px; } }
@@ -172,16 +173,15 @@
 
 /* ---------- 06 End ---------- */
 .s-end { --len: 220svh; }
-.s-end .stage { background: var(--ink); color: var(--ink); }
+.s-end .stage { background: var(--ink-1); color: var(--ink-1); }
 .end-wipe { position: absolute; inset: 0; z-index: -1; background: var(--orange); --a: 0; --b: .3;
   clip-path: polygon(0 calc(100% - 130% * var(--e)), 100% calc(130% - 130% * var(--e)), 100% 100%, 0 100%); }
 .end-copy { position: absolute; top: calc(var(--nav) + 12svh); left: var(--pad); right: var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; --a: .22; --b: .48; opacity: var(--t); translate: 0 calc((1 - var(--e)) * 8svh); }
 .end-copy h2 { font-size: clamp(48px, 8vw, 140px); }
 .end-copy .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font-size: 15px; }
-.end-copy .btn.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .end-mark { position: absolute; left: var(--pad); right: var(--pad); bottom: 7svh; --a: .4; --b: .9; translate: 0 calc((1 - var(--e)) * 70%); opacity: calc(.2 + var(--t) * .8); }
 .end-mark img { width: 100%; height: auto; }
-.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 18px var(--pad); background: var(--orange); color: var(--ink); font-size: 12px; border-top: 1px solid rgb(8 11 12 / .25); }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 18px var(--pad); background: var(--orange); color: var(--ink-1); font-size: 12px; border-top: 1px solid rgb(8 11 12 / .25); }
 
 /* ---------- Load-in for the first screen ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -193,11 +193,11 @@
 </head>
 <body>
 <header class="nav overlay">
-  <div class="nav-row">
+  <div class="nav-row hx dark">
     <a class="logo" href="./" aria-label="Hex6 首页" data-en-aria-label="Hex6 home"><img src="assets/wordmark.svg" alt="Hex6" width="68" height="22"></a>
     <div class="nav-slot"></div>
     <nav aria-label="主导航" data-en-aria-label="Main">
-      <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu" data-en="Menu">菜单</button>
+      <button class="menu-btn icon" type="button" popovertarget="site-menu" aria-controls="site-menu" aria-label="菜单" data-en-aria-label="Menu"><span data-icon="list" aria-hidden="true"></span></button>
       <ul id="site-menu" class="site-menu" popover="auto">
         <li><a href="./#universe" data-en="Sectors">星区</a></li>
         <li><a href="./#works" data-en="Work">作品</a></li>
@@ -206,7 +206,7 @@
         <li><a href="go.html" data-en="Go">导航</a></li>
       </ul>
     </nav>
-    <button class="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+    <div class="seg lang" role="group" aria-label="语言 Language"><button type="button" value="zh" lang="zh-CN" aria-pressed="true">中</button><button type="button" value="en" lang="en" aria-pressed="false">EN</button></div>
   </div>
   <span class="bar" aria-hidden="true"></span>
 </header>
@@ -250,13 +250,13 @@
       <div class="u-view">
         <div class="u-track">
           <a class="panel pn-1" href="go.html#tools"><span class="ghost" aria-hidden="true">01</span><div class="top micro"><span>01 · Tools</span><span>↗</span></div>
-            <h3 data-en="Tools">工具站</h3><div><p data-en="Small tools that run right in the browser.">打开浏览器就能用的小工具。</p><ul><li>Danmu Deck</li><li data-en="Schedule Roast">课表值得上么</li><li>ONI Tools</li><li>SPEED</li></ul></div></a>
+            <h3 data-en="Tools">工具站</h3><div><p data-en="Small tools that run right in the browser.">打开浏览器就能用的小工具。</p><ul class="tags hx dark"><li class="chip">Danmu Deck</li><li class="chip" data-en="Schedule Roast">课表值得上么</li><li class="chip">ONI Tools</li><li class="chip">SPEED</li></ul></div></a>
           <a class="panel pn-2" href="go.html#apps"><span class="ghost" aria-hidden="true">02</span><div class="top micro"><span>02 · Apps</span><span>↗</span></div>
-            <h3 data-en="Apps">应用</h3><div><p data-en="Native macOS apps, CLI tools and Flutter components.">macOS 原生应用、命令行工具和 Flutter 组件。</p><ul><li>Mailingo</li><li>hexsnap</li><li>text_counter</li></ul></div></a>
+            <h3 data-en="Apps">应用</h3><div><p data-en="Native macOS apps, CLI tools and Flutter components.">macOS 原生应用、命令行工具和 Flutter 组件。</p><ul class="tags hx"><li class="chip">Mailingo</li><li class="chip">hexsnap</li><li class="chip">text_counter</li></ul></div></a>
           <a class="panel pn-3" href="go.html#work"><span class="ghost" aria-hidden="true">03</span><div class="top micro"><span>03 · Work</span><span>↗</span></div>
-            <h3 data-en="Work">作品与比赛</h3><div><p data-en="Hackathons, course projects and complete product prototypes.">黑客松、课程项目和完整的产品原型。</p><ul><li>NASA Space Apps</li><li>BuildLah</li><li>EE6008</li></ul></div></a>
+            <h3 data-en="Work">作品与比赛</h3><div><p data-en="Hackathons, course projects and complete product prototypes.">黑客松、课程项目和完整的产品原型。</p><ul class="tags hx dark"><li class="chip">NASA Space Apps</li><li class="chip">BuildLah</li><li class="chip">EE6008</li></ul></div></a>
           <a class="panel pn-4" href="go.html#read"><span class="ghost" aria-hidden="true">04</span><div class="top micro"><span>04 · Blog</span><span>↗</span></div>
-            <h3 data-en="Blog">博客</h3><div><p data-en="Tech notes, course logs and everyday writing.">技术笔记、课程记录和生活随笔。</p><ul><li>blog.hexwarrior6.top</li></ul></div></a>
+            <h3 data-en="Blog">博客</h3><div><p data-en="Tech notes, course logs and everyday writing.">技术笔记、课程记录和生活随笔。</p><ul class="tags hx"><li class="chip">blog.hexwarrior6.top</li></ul></div></a>
           <a class="panel pn-5" href="#"><span class="ghost" aria-hidden="true">05</span><div class="top micro"><span>05 · Film</span><span>↗</span></div>
             <h3 data-en="Film">影像</h3><div><p data-en="Photography and vlogs. Sample photo from Unsplash.">摄影与 Vlog。示例照片来自 Unsplash。</p></div></a>
           <a class="panel pn-6" href="#"><span class="ghost" aria-hidden="true">06</span><div class="top micro"><span>06 · Design</span><span>↗</span></div>
@@ -280,7 +280,7 @@
             <div class="meta micro"><span>macOS App</span><span>Swift</span><span>Open source</span></div>
             <h3 id="w1">Mailingo</h3>
             <p data-en="A translation window beside Apple Mail that mirrors the original layout line by line.">Apple Mail 旁边的翻译窗口，原文和译文按同样的版式一一对照。</p>
-            <div class="actions"><a class="btn solid" href="#" data-en="Learn more ↗">了解 ↗</a><a class="btn" href="#">GitHub</a></div>
+            <div class="actions hx"><a class="action" href="#"><span data-en="Learn more">了解</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="#">GitHub</a></div>
           </div>
         </div>
       </div>
@@ -296,7 +296,7 @@
             <div class="meta micro"><span>NASA Space Apps 2026</span><span>Web</span></div>
             <h3 id="w2">Mars Survival Guide</h3>
             <p data-en="Plan Mars walks on real NASA terrain and simulate the whole mission.">在真实的 NASA 火星地形上规划出舱行走，并模拟整个任务。</p>
-            <div class="actions"><a class="btn solid" href="#" data-en="Open ↗">打开 ↗</a><a class="btn" href="#">GitHub</a></div>
+            <div class="actions hx dark"><a class="action" href="#"><span data-en="Open">打开</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="#">GitHub</a></div>
           </div>
         </div>
       </div>
@@ -311,17 +311,17 @@
             <div class="meta micro"><span>AI Game</span><span>Singapore</span></div>
             <h3 id="w3">999 Operator SG</h3>
             <p data-en="An AI emergency-dispatch simulation game set in Singapore.">以新加坡为背景的 AI 急救调度模拟游戏。</p>
-            <div class="actions"><a class="btn solid" href="#" data-en="Play ↗">开始玩 ↗</a><a class="btn" href="#">GitHub</a></div>
+            <div class="actions hx on-orange"><a class="action" href="#"><span data-en="Play">开始玩</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="#">GitHub</a></div>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <section id="feed" class="feed" aria-labelledby="feed-title">
+  <section id="feed" class="feed hx dark" aria-labelledby="feed-title">
     <div class="feed-head">
       <div><h2 id="feed-title" class="disp" data-en="Latest">最近在做</h2><p data-en="Posts, releases, film and design updates by date. Sample content below.">博客、发布、影像和设计更新按时间排列。以下为示意内容。</p></div>
-      <div class="chips" role="group" aria-label="按类型筛选" data-en-aria-label="Filter by type"><button class="chip" type="button" aria-pressed="true" data-en="All">全部</button><button class="chip" type="button" aria-pressed="false" data-en="Blog">博客</button><button class="chip" type="button" aria-pressed="false" data-en="Releases">发布</button><button class="chip" type="button" aria-pressed="false" data-en="Film">影像</button><button class="chip" type="button" aria-pressed="false" data-en="Work">作品</button></div>
+      <div class="strip" role="group" aria-label="按类型筛选" data-en-aria-label="Filter by type"><button type="button" value="all" aria-pressed="true" data-en="All">全部</button><button type="button" value="blog" data-en="Blog">博客</button><button type="button" value="release" data-en="Releases">发布</button><button type="button" value="film" data-en="Film">影像</button><button type="button" value="work" data-en="Work">作品</button></div>
     </div>
     <div class="rows">
       <a class="row" href="#"><time>2026.12</time><span class="type" data-en="Release">发布</span><h4 data-en="Cut Frost Web UI 0.2.0<small>@hexwarrior6/web-ui, native HTML, CSS and ES module components</small>">Cut Frost Web UI 0.2.0<small>@hexwarrior6/web-ui，原生 HTML、CSS 和 ES 模块组件库</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
@@ -338,7 +338,7 @@
       <div class="end-wipe seg" aria-hidden="true"></div>
       <div class="end-copy seg">
         <div><h2 id="end-title" class="disp" data-en="Let&#39;s make something.">一起做点什么？</h2><div class="links"><a href="#">GitHub</a><a href="#" data-en="Email">邮箱</a><a href="#">Bilibili</a><a href="#">RSS</a></div></div>
-        <a class="btn solid" href="#" data-en="Get in touch ↗">联系我 ↗</a>
+        <div class="hx on-orange"><a class="action" href="#"><span data-en="Get in touch">联系我</span><span data-icon="up" aria-hidden="true"></span></a></div>
       </div>
       <div class="end-mark seg"><img src="assets/wordmark-mono-dark.svg" alt="Hex6" width="930" height="300"></div>
     </div>
@@ -347,11 +347,6 @@
 <footer class="legal"><span>© 2026 Hex6</span><span class="micro">Explore more. Build a better me.</span></footer>
 
 <script>
-  // Filter chips (visual only in this concept).
-  for (const g of document.querySelectorAll('.chips')) g.addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    for (const c of g.querySelectorAll('.chip')) c.setAttribute('aria-pressed', String(c === b));
-  });
   // Fallback for browsers without scroll-driven animations: drive --p from scroll position.
   if (!CSS.supports('(animation-timeline: view()) and (animation-range: contain)') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const scenes = [...document.querySelectorAll('.scene')].map(s => [s, s.querySelector('.stage')]);
@@ -372,5 +367,6 @@
   }
 </script>
 <script src="site.js"></script>
+<script type="module" src="ui.js"></script>
 </body>
 </html>

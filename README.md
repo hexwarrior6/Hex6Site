@@ -1,12 +1,14 @@
 # Hex6Site
 
-Personal website for Hex6, planned for `hexwarrior6.top`. Static HTML, CSS and JS with no build step.
+Personal website for Hex6, planned for `hexwarrior6.top`. Static HTML, CSS and JS with no build step. Buttons, the search field, segmented controls, tags, list rows and notes use [Cut Frost](https://www.npmjs.com/package/@hexwarrior6/web-ui) (`@hexwarrior6/web-ui` 0.2.0), loaded from `vendor/hex6-ui/`.
 
 | Page | Purpose |
 | --- | --- |
 | `index.html` | Homepage. Pinned scroll scenes: hero, about, six sectors, selected work, latest, contact. |
 | `go.html` | Link hub for every site I run. Search with `/`, Enter opens the first match, `?q=` pre-fills the search. |
 | `site.css`, `site.js` | Shared nav, language switch (中 / EN, remembered across pages) and page transitions. |
+| `ui.js` | Mounts Cut Frost on every `.hx` region, fills `data-icon` slots and refreshes the controls after a language switch. |
+| `vendor/hex6-ui/` | Cut Frost runtime copied from `node_modules`. Committed, so the site still runs without `npm`. |
 
 ## Run locally
 
@@ -15,6 +17,17 @@ python3 -m http.server 8080
 ```
 
 Open http://localhost:8080 and http://localhost:8080/go.html.
+
+## Components
+
+Cut Frost is pinned in `package.json` and `package-lock.json`. After installing or upgrading it, copy the runtime into `vendor/hex6-ui/` (Node.js 22.12+):
+
+```sh
+npm install
+npm run sync:ui
+```
+
+Look up markup and behaviour for the installed version with `./node_modules/.bin/hex6-ui list` and `./node_modules/.bin/hex6-ui show <id> --static` (for example `show strip --static`). Wrap each control region in an element with class `hx` (add `dark` on dark surfaces) and avoid nesting them; `ui.js` mounts every top-level `.hx`. Cut Frost defines `--ink` inside `.hx`, so site colours use `--ink-1`. Pages that insert controls later call `Hex6.ui.refresh(element)`.
 
 ## Private links
 
@@ -40,7 +53,7 @@ Colors, wordmark and type follow [Hex6VI](https://github.com/hexwarrior6/Hex6VI)
 
 ## License
 
-Code is released under the [MIT license](LICENSE). The Hex6 wordmark is a brand asset and all rights are reserved. Screenshots show my own projects. Fonts keep their own licenses:
+Code is released under the [MIT license](LICENSE). `vendor/hex6-ui/` is Cut Frost by Hex6, also MIT. The Hex6 wordmark is a brand asset and all rights are reserved. Screenshots show my own projects. Fonts keep their own licenses:
 
 | File | Source | License |
 | --- | --- | --- |

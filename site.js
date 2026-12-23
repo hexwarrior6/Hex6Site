@@ -22,11 +22,8 @@
     if (scope === document) {
       root.lang = lang === 'en' ? 'en' : 'zh-CN';
       if (root.dataset.enDocTitle) { root.dataset.zhDocTitle ??= document.title; document.title = lang === 'en' ? root.dataset.enDocTitle : root.dataset.zhDocTitle; }
-      for (const b of document.querySelectorAll('.lang')) {
-        b.textContent = lang === 'en' ? '中' : 'EN';
-        b.setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
-        b.lang = lang === 'en' ? 'zh-CN' : 'en';
-      }
+      // Cut Frost moves the seg marker on ui.refresh(), which ui.js runs on hex6:lang.
+      for (const b of document.querySelectorAll('.lang > button')) b.setAttribute('aria-pressed', String(b.value === lang));
       document.dispatchEvent(new CustomEvent('hex6:lang', { detail: lang }));
     }
   }
@@ -34,8 +31,10 @@
   const stored = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
   window.Hex6 = { lang: fromUrl === 'en' || fromUrl === 'zh' ? fromUrl : stored === 'en' ? 'en' : 'zh', apply,
     t: (zh, en) => (Hex6.lang === 'en' ? en : zh) };
-  for (const b of document.querySelectorAll('.lang')) b.addEventListener('click', () => {
-    Hex6.lang = Hex6.lang === 'en' ? 'zh' : 'en';
+  // The seg (Cut Frost) handles clicks and arrow keys, then reports the chosen value with hx-change.
+  for (const g of document.querySelectorAll('.lang')) g.addEventListener('hx-change', e => {
+    if (e.detail.value === Hex6.lang) return;
+    Hex6.lang = e.detail.value;
     try { localStorage.setItem(KEY, Hex6.lang); } catch {}
     apply(); layoutNav();
   });

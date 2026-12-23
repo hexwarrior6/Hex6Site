@@ -1,0 +1,12 @@
+{
+  "name": "hex6site",
+  "private": true,
+  "description": "Hex6 personal site. Static HTML, CSS and JS with no build step.",
+  "type": "module",
+  "scripts": {
+    "sync:ui": "node scripts/sync-ui.js"
+  },
+  "dependencies": {
+    "@hexwarrior6/web-ui": "0.2.0"
+  }
+}

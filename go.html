@@ -7,20 +7,19 @@
 <link rel="preload" href="fonts/SiteDisplay-Subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Hex6Sans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(/[?&]lang=en/.test(location.search)||localStorage.getItem('hex6-lang')==='en')document.documentElement.classList.add('i18n-pending')}catch(e){}</script>
+<link rel="stylesheet" href="vendor/hex6-ui/style.css">
 <link rel="stylesheet" href="site.css">
+<link rel="modulepreload" href="vendor/hex6-ui/index.js">
 <style>
 /* ---------- Search lives in the nav slot, so the only sticky bar is the 60px nav ---------- */
 .nav { --slot-min: 300px; }
-.search { position: relative; display: flex; align-items: center; width: 100%; max-width: 520px; }
-.search svg { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--mute); pointer-events: none; }
-.search input { width: 100%; height: 38px; padding: 0 96px 0 38px; font: inherit; font-size: 15px; color: var(--paper); background: var(--ink-2); border: 1px solid var(--line-dark-2); border-radius: 0; }
-.search input::placeholder { color: var(--mute); }
-.search input:focus-visible { outline: 0; border-color: var(--orange); }
+/* The field itself is Cut Frost .field; only the width, icon tint and the hit count / "/" hint are ours. */
+.search { width: 100%; max-width: 520px; }
+.search [data-icon] { color: var(--mute); }
 .search input::-webkit-search-cancel-button { display: none; }
-.search .meta { position: absolute; right: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mute); pointer-events: none; }
-.search kbd { font-family: var(--mono); font-size: 11px; padding: 1px 7px; border: 1px solid var(--line-dark-2); }
-.nav:not(.is-wide) .search input { padding-right: 12px; }
-.nav:not(.is-wide) .search .meta { display: none; }
+.search .keys { display: flex; align-items: center; gap: 8px; flex: none; }
+.search kbd { font-family: var(--mono); font-size: 11px; padding: 1px 7px; border: 1px solid var(--line-dark-2); color: var(--mute); }
+.nav:not(.is-wide) .search .keys { display: none; }
 
 /* ---------- Page ---------- */
 .page { display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 64px); padding: 0 var(--pad) 72px; align-items: start; align-content: start; }
@@ -46,15 +45,15 @@
 .g-head .no { font-family: var(--brand); font-size: 13px; color: var(--mute); }
 .g-head h2 { font-family: var(--disp); font-weight: 400; font-size: 24px; line-height: 1.2; margin: 0; }
 .g-head small { color: var(--mute); font-size: 13px; }
-.group .note { margin: -4px 0 12px; font-size: 13px; color: var(--mute); }
+.group .note { margin: -12px 0 4px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
 
-/* ---------- Link tile: screenshot on top, fading into the card, icon on the seam ---------- */
+/* ---------- Link card: screenshot on top, fading into the card, icon on the seam ---------- */
 .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
-.tile { position: relative; display: flex; flex-direction: column; overflow: clip; background: var(--ink-2); border: 1px solid var(--line-dark); transition: border-color .15s; }
-.tile[hidden] { display: none; }
-.tile:hover { border-color: var(--line-dark-2); }
-.tile.first { border-color: var(--orange); }
+.card { position: relative; display: flex; flex-direction: column; overflow: clip; background: var(--ink-2); border: 1px solid var(--line-dark); transition: border-color .15s; }
+.card[hidden] { display: none; }
+.card:hover { border-color: var(--line-dark-2); }
+.card.first { border-color: var(--orange); }
 .shot { position: relative; aspect-ratio: 16 / 10; overflow: clip; background: var(--ink-3); }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(16 21 24 / 0) 40%, rgb(16 21 24 / .72) 78%, var(--ink-2)); }
@@ -62,45 +61,43 @@
 .shot.none { background: repeating-linear-gradient(-45deg, rgb(247 245 239 / .04) 0 1px, transparent 1px 14px), var(--ink-3); }
 .shot.none span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--brand); font-size: 44px; color: rgb(247 245 239 / .12); }
 .body { position: relative; z-index: 1; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 12px; align-content: start; padding: 0 14px 14px; margin-top: -26px; }
-.tile .ic { grid-row: span 3; width: 44px; height: 44px; display: grid; place-items: center; overflow: clip; font-family: var(--brand); font-size: 13px; color: var(--paper); background: var(--ink-3); border: 1px solid var(--line-dark-2); transition: border-color .15s; }
-.tile .ic img { width: 30px; height: 30px; object-fit: contain; }
-.tile:hover .ic, .tile.first .ic { border-color: var(--orange); }
-.tile .nm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 26px; padding-top: 2px; font-weight: 600; font-size: 15px; line-height: 1.35; }
-.tile .main::after { content: ""; position: absolute; inset: 0; z-index: 2; }
-.tile .main:focus-visible { outline: 0; }
-.tile:has(.main:focus-visible) { outline: 2px solid var(--orange); outline-offset: 2px; }
-.tile .url { font-family: var(--mono); font-size: 12px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tile .ds { font-size: 13px; color: var(--mute); line-height: 1.5; }
-.badge { display: inline-flex; align-items: center; gap: 4px; font-weight: 400; font-size: 11px; line-height: 18px; padding: 0 6px; color: var(--mute); border: 1px solid var(--line-dark-2); }
-.badge svg { width: 11px; height: 11px; }
-.badge.off { border-style: dashed; }
-.tile.offline .shot, .tile.offline .ic { opacity: .5; }
+.card .ic { grid-row: span 3; width: 44px; height: 44px; display: grid; place-items: center; overflow: clip; font-family: var(--brand); font-size: 13px; color: var(--paper); background: var(--ink-3); border: 1px solid var(--line-dark-2); transition: border-color .15s; }
+.card .ic img { width: 30px; height: 30px; object-fit: contain; }
+.card:hover .ic, .card.first .ic { border-color: var(--orange); }
+.card .nm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 26px; padding-top: 2px; font-weight: 600; font-size: 15px; line-height: 1.35; }
+.card .main::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.card .main:focus-visible { outline: 0; }
+.card:has(.main:focus-visible) { outline: 2px solid var(--orange); outline-offset: 2px; }
+.card .url { font-family: var(--mono); font-size: 12px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card .ds { font-size: 13px; color: var(--mute); line-height: 1.5; }
+.nm .chip, .g-head .chip { font-weight: 400; }
+.g-head .chip svg { width: 12px; height: 12px; }
+.card.offline .shot, .card.offline .ic { opacity: .5; }
 @media (prefers-reduced-motion: no-preference) {
   .shot img { transition: scale .5s cubic-bezier(.25, 1, .5, 1); }
-  .tile:hover .shot img { scale: 1.04; }
+  .card:hover .shot img { scale: 1.04; }
 }
 /* narrow screens: screenshot on the left half, details on the right */
 @media (max-width: 600px) {
-  .tile { flex-direction: row; min-height: 112px; }
+  .card { flex-direction: row; min-height: 112px; }
   .shot { flex: 0 0 38%; aspect-ratio: auto; }
   .shot::after { background: linear-gradient(90deg, rgb(16 21 24 / 0) 55%, var(--ink-2)); }
   .shot.none span { font-size: 26px; }
   .body { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 12px 12px 12px 10px; }
-  .tile .ic { display: none; }
-  .tile .nm { font-size: 14px; min-height: 0; padding: 0; }
-  .tile .ds { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; }
-  .tile .alt { grid-column: 1; }
-  .tile.compact .ic { display: grid; width: 36px; height: 36px; grid-row: span 3; }
-  .tile.compact .body { grid-template-columns: 36px minmax(0, 1fr); }
+  .card .ic { display: none; }
+  .card .nm { font-size: 14px; min-height: 0; padding: 0; }
+  .card .ds { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; }
+  .card .alt { grid-column: 1; }
+  .card.compact .ic { display: grid; width: 36px; height: 36px; grid-row: span 3; }
+  .card.compact .body { grid-template-columns: 36px minmax(0, 1fr); }
   .shot img { object-position: left top; }
 }
 /* compact tiles for the private group: no screenshot behind a login page */
-.tile.compact .body { margin-top: 0; padding-top: 14px; }
-.alt { grid-column: 2; position: relative; z-index: 3; justify-self: start; margin-top: 6px; font-size: 12px; padding: 1px 8px; border: 1px solid var(--line-dark-2); color: var(--mute); }
-.alt:hover { color: var(--paper); border-color: var(--paper); }
+.card.compact .body { margin-top: 0; padding-top: 14px; }
+/* Secondary link above the card's full-size main link: a Cut Frost ghost button, text aligned with the copy. */
+.alt { grid-column: 2; position: relative; z-index: 3; justify-self: start; margin: 2px 0 -8px -8px; }
 
-.empty { padding: 40px 0; color: var(--mute); }
-.empty[hidden] { display: none; }
+.empty { padding-block: 40px; }
 .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px var(--pad); border-top: 1px solid var(--line-dark); color: var(--mute); font-size: 13px; }
 .foot kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border: 1px solid var(--line-dark-2); }
 
@@ -116,18 +113,20 @@
 </head>
 <body>
 <header class="nav">
-  <div class="nav-row">
+  <div class="nav-row hx dark">
     <a class="logo" href="./" aria-label="Hex6 首页" data-en-aria-label="Hex6 home"><img src="assets/wordmark.svg" alt="Hex6" width="68" height="22"></a>
     <div class="nav-slot">
       <form class="search" role="search" action="#" onsubmit="return false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 15.5 20 20"/></svg>
         <label for="q" class="vh" data-en="Search sites">搜索网站</label>
-        <input id="q" type="search" placeholder="搜索网站" data-en-placeholder="Search sites" autocomplete="off" spellcheck="false" enterkeyhint="go">
-        <span class="meta" aria-hidden="true"><span id="hits"></span><kbd>/</kbd></span>
+        <div class="field">
+          <span data-icon="search" aria-hidden="true"></span>
+          <input id="q" type="search" placeholder="搜索网站" data-en-placeholder="Search sites" autocomplete="off" spellcheck="false" enterkeyhint="go">
+          <span class="keys" aria-hidden="true"><small id="hits"></small><kbd>/</kbd></span>
+        </div>
       </form>
     </div>
     <nav aria-label="主导航" data-en-aria-label="Main">
-      <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu" data-en="Menu">菜单</button>
+      <button class="menu-btn icon" type="button" popovertarget="site-menu" aria-controls="site-menu" aria-label="菜单" data-en-aria-label="Menu"><span data-icon="list" aria-hidden="true"></span></button>
       <ul id="site-menu" class="site-menu" popover="auto">
         <li><a href="./#universe" data-en="Sectors">星区</a></li>
         <li><a href="./#works" data-en="Work">作品</a></li>
@@ -136,7 +135,7 @@
         <li><a href="go.html" data-en="Go">导航</a></li>
       </ul>
     </nav>
-    <button class="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+    <div class="seg lang" role="group" aria-label="语言 Language"><button type="button" value="zh" lang="zh-CN" aria-pressed="true">中</button><button type="button" value="en" lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
 
@@ -149,8 +148,8 @@
     <span class="total" id="total"></span>
   </section>
   <aside class="rail" aria-label="分组" data-en-aria-label="Groups"><ol id="rail"></ol></aside>
-  <main class="groups" id="list">
-    <p class="empty" id="empty" hidden data-en="No matching sites.">没有找到匹配的网站。</p>
+  <main class="groups hx dark" id="list">
+    <p class="note empty" id="empty" hidden data-en="No matching sites.">没有找到匹配的网站。</p>
   </main>
 </div>
 <p class="vh" id="status" role="status" aria-live="polite"></p>
@@ -201,27 +200,27 @@ const tx = (v, tag = 'span', cls = '') => { const [zh, en] = pair(v); return `<$
 
 function tileHTML(it) {
   const [zh, en] = pair(it.name);
-  const badges = (it.offline ? `<span class="badge off">${tx(['暂时离线', 'Offline'])}</span>` : '');
+  const badges = (it.offline ? `<span class="chip">${tx(['暂时离线', 'Offline'])}</span>` : '');
   const search = [zh, en, host(it.url), ...pair(it.ds), it.tags, it.alt?.url].join(' ').toLowerCase();
   const id = slug(it.url), compact = !!it.compact;
   const shot = compact ? '' : SHOTS.has(id)
     ? `<div class="shot"><img src="assets/shots/${id}.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div>`
     : `<div class="shot none"><span>${esc(it.ic)}</span></div>`;
   const ic = ICONS.has(id) ? `<img src="assets/icons/${id}.png" alt="" width="30" height="30" loading="lazy">` : esc(it.ic);
-  return `<div class="tile${it.offline ? ' offline' : ''}${compact ? ' compact' : ''}" data-search="${esc(search)}">${shot}
+  return `<div class="card${it.offline ? ' offline' : ''}${compact ? ' compact' : ''}" data-search="${esc(search)}">${shot}
     <div class="body">
     <span class="ic" aria-hidden="true">${ic}</span>
     <span class="nm"><a class="main" href="${esc(it.url)}"${zh !== en ? ` data-en="${esc(en)}"` : ''}>${esc(zh)}</a>${badges}</span>
     <span class="url">${esc(host(it.url))}</span>
     ${tx(it.ds, 'span', 'ds')}
-    ${it.alt ? `<a class="alt" href="${esc(it.alt.url)}"${pair(it.alt.label)[1] !== pair(it.alt.label)[0] ? ` data-en="${esc(pair(it.alt.label)[1])} ↗"` : ''}>${esc(pair(it.alt.label)[0])} ↗</a>` : ''}
+    ${it.alt ? `<a class="ghost alt" href="${esc(it.alt.url)}">${tx(it.alt.label)}<span data-icon="up" aria-hidden="true"></span></a>` : ''}
     </div>
   </div>`;
 }
 function addGroup(g, n, extra = '') {
   const sec = document.createElement('section');
   sec.className = 'group' + extra; sec.id = g.id; sec.setAttribute('aria-labelledby', `h-${g.id}`);
-  sec.innerHTML = `<div class="g-head"><span class="no">${String(n).padStart(2, '0')}</span>${tx(g.name, 'h2').replace('<h2', `<h2 id="h-${g.id}"`)}<small>${g.items.length}</small>${g.lock ? `<span class="badge">${LOCK}${tx(['需登录', 'Sign-in'])}</span>` : ''}</div>${g.note ? tx(g.note, 'p', 'note') : ''}<div class="grid">${g.items.map(tileHTML).join('')}</div>`;
+  sec.innerHTML = `<div class="g-head"><span class="no">${String(n).padStart(2, '0')}</span>${tx(g.name, 'h2').replace('<h2', `<h2 id="h-${g.id}"`)}<small>${g.items.length}</small>${g.lock ? `<span class="chip">${LOCK}${tx(['需登录', 'Sign-in'])}</span>` : ''}</div>${g.note ? tx(g.note, 'p', 'note') : ''}<div class="grid">${g.items.map(tileHTML).join('')}</div>`;
   list.insertBefore(sec, empty);
   const li = document.createElement('li');
   li.innerHTML = `<a href="#${g.id}" data-group="${g.id}">${tx(g.name)}<span>${g.items.length}</span></a>`;
@@ -239,20 +238,20 @@ const spy = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
 GROUPS.forEach((g, i) => addGroup(g, i + 1));
 
 function counts() {
-  const all = list.querySelectorAll('.tile').length;
+  const all = list.querySelectorAll('.card').length;
   $('total').textContent = Hex6.t(`${all} 个入口`, `${all} sites`);
   return all;
 }
 function filter() {
   const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let shown = 0, first = null;
-  for (const t of list.querySelectorAll('.tile')) {
+  for (const t of list.querySelectorAll('.card')) {
     const ok = terms.every(w => t.dataset.search.includes(w));
     t.hidden = !ok; t.classList.remove('first');
     if (ok) { shown++; if (!first && !t.classList.contains('offline')) first = t; }
   }
   for (const s of list.querySelectorAll('.group')) {
-    const any = !!s.querySelector('.tile:not([hidden])');
+    const any = !!s.querySelector('.card:not([hidden])');
     s.hidden = !any; rail.querySelector(`[data-group="${s.id}"]`).hidden = !any;
   }
   if (terms.length && first) first.classList.add('first');
@@ -275,7 +274,7 @@ q.addEventListener('keydown', e => {
     if (e.isComposing || e.keyCode === 229) return; // IME is confirming a candidate
     const a = filter()?.querySelector('.main'); if (!a) return;
     if (e.metaKey || e.ctrlKey) window.open(a.href, '_blank', 'noopener'); else location.href = a.href;
-  } else if (e.key === 'ArrowDown') { e.preventDefault(); list.querySelector('.tile:not([hidden]) .main')?.focus(); }
+  } else if (e.key === 'ArrowDown') { e.preventDefault(); list.querySelector('.card:not([hidden]) .main')?.focus(); }
   else if (e.key === 'Escape') { q.value = ''; filter(); }
 });
 addEventListener('keydown', e => {
@@ -285,6 +284,7 @@ const pre = new URLSearchParams(location.search).get('q'); if (pre) q.value = pr
 document.addEventListener('hex6:lang', () => { counts(); filter(); });
 </script>
 <script src="site.js"></script>
+<script type="module" src="ui.js"></script>
 <script>
 counts(); filter();
 let moved = false;
@@ -295,7 +295,7 @@ fetch('me/links.json', { credentials: 'same-origin', redirect: 'error' }).then(r
   if (!me) return;
   const g = { id: 'me', lock: true, name: me.name, note: me.note, items: me.items.map(i => ({ ...i, compact: true })) };
   const [sec, li] = addGroup(g, GROUPS.length + 1, ' private');
-  Hex6.apply(sec); Hex6.apply(li); counts(); filter();
+  Hex6.apply(sec); Hex6.apply(li); Hex6.ui?.refresh(sec); counts(); filter();
   // The page grew after the browser jumped to #hash; finish the jump unless the reader already scrolled.
   const target = location.hash && document.querySelector(location.hash);
   if (target && !moved) target.scrollIntoView({ block: 'start', behavior: 'instant' });
