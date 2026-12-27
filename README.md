@@ -49,7 +49,13 @@ Look up markup and behaviour for the installed version with `./node_modules/.bin
 
 ## Visual system
 
-Colors, wordmark and type follow [Hex6VI](https://github.com/hexwarrior6/Hex6VI). Project screenshots on the homepage are geometric placeholders for now.
+Colors, wordmark and type follow [Hex6VI](https://github.com/hexwarrior6/Hex6VI). The selected-work scenes on the homepage reuse the captures in `assets/shots/`.
+
+`fonts/SiteDisplay-Subset.woff2` only holds the characters the pages use. After adding display-font text, rebuild it from Smiley Sans (defaults to a sibling Hex6VI checkout; pass another TTF path as the argument). Characters that only arrive at runtime go in `fonts/display-extra.txt`.
+
+```sh
+uv run --no-project --with fonttools --with brotli python scripts/subset-display.py
+```
 
 ## License
 

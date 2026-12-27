@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hex6 · 探索更多，创造更好的自己</title>
+<meta name="description" content="Hex6 的个人网站：工具、应用、作品、博客和设计系统。Explore more. Build a better me.">
+<meta name="theme-color" content="#080B0C">
+<meta property="og:title" content="Hex6 · 探索更多，创造更好的自己">
+<meta property="og:description" content="工具、应用、作品、博客和设计系统，都从同一个起点出发。">
 <link rel="preload" href="fonts/SiteDisplay-Subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Hex6Sans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(/[?&]lang=en/.test(location.search)||localStorage.getItem('hex6-lang')==='en')document.documentElement.classList.add('i18n-pending')}catch(e){}</script>
@@ -124,20 +128,11 @@
 .wk-1 .w-frame { background: var(--paper); color: var(--ink-1); }
 .wk-2 .w-frame { background: var(--slate); color: var(--paper); }
 .wk-3 .w-frame { background: var(--orange); color: var(--ink-1); }
-/* visuals: geometric stand-ins for product screenshots */
-.mail { width: 100%; height: 100%; background: var(--ink-1); padding: 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 4%; clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%); }
-.mail .pane { display: grid; align-content: start; gap: 9%; padding: 8%; background: var(--paper-2); }
-.mail .pane.tr { background: var(--ink-2); outline: 1px solid var(--line-dark); }
-.mail .pane i { display: block; height: 7px; background: var(--slate); transform-origin: 0 50%; }
-.mail .pane.tr i { background: var(--orange); --b: calc(var(--a) + .08); scale: var(--t) 1; }
-.mars { width: 100%; height: 100%; position: relative; }
-.mars .ter { position: absolute; inset: 0; background: repeating-linear-gradient(-28deg, rgb(247 245 239 / .07) 0 2px, transparent 2px 22px), linear-gradient(160deg, #56636F, #262E36); clip-path: polygon(0 34%, 22% 14%, 46% 36%, 74% 6%, 100% 24%, 100% 100%, 0 100%); }
-.mars svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.mars path { --a: .1; --b: .9; stroke-dasharray: 1px 1px; stroke-dashoffset: calc((1 - var(--t)) * 1px); }
-.mars rect { --a: .85; --b: .95; opacity: var(--t); }
-.op { width: 100%; height: 100%; position: relative; border: 1px solid var(--ink-1); }
-.op b { position: absolute; left: 6%; top: 4%; font-family: var(--brand); font-weight: 400; font-size: clamp(90px, 13vw, 220px); line-height: 1; --a: .2; --b: .7; letter-spacing: calc((1 - var(--e)) * .2em); }
-.op i { position: absolute; right: 7%; height: 6%; background: var(--ink-1); transform-origin: 100% 50%; width: 40%; --b: calc(var(--a) + .12); scale: var(--e) 1; }
+/* visuals: first-screen captures of the live sites (assets/shots, 800×500) in an ink frame with the cut corner */
+.shot { width: 100%; height: 100%; padding: clamp(6px, .8vw, 12px); background: var(--ink-1); clip-path: polygon(0 0, 100% 0, 100% 88%, 94% 100%, 0 100%); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.wk-1 .shot, .wk-3 .shot { background: var(--ink-1); }
+.wk-2 .shot { background: var(--ink-2); }
 @media (max-width: 760px) {
   .w-frame { clip-path: inset(calc((1 - var(--e)) * 26svh + var(--nav) * (1 - var(--e))) calc((1 - var(--e)) * 8vw) calc((1 - var(--e)) * 18svh)); }
   .w-visual { width: 84vw; translate: -50% calc(-46% - var(--e) * 18svh); }
@@ -163,6 +158,8 @@
 .row:hover h4 small, .row:focus-visible h4 small { color: inherit; }
 .row .arrow { font-size: 22px; transition: translate .3s; }
 .row:hover .arrow { translate: 6px -6px; }
+.row[hidden] { display: none; }
+.feed-more { margin: 28px 0 0; }
 @media (max-width: 640px) { .feed .row { grid-template-columns: auto 1fr auto; } .row time { grid-column: 1; } .row .type { grid-column: 2; } .row h4 { grid-column: 1 / -1; grid-row: 2; } .row .arrow { grid-row: 1; grid-column: 3; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
@@ -250,17 +247,17 @@
       <div class="u-view">
         <div class="u-track">
           <a class="panel pn-1" href="go.html#tools"><span class="ghost" aria-hidden="true">01</span><div class="top micro"><span>01 · Tools</span><span>↗</span></div>
-            <h3 data-en="Tools">工具站</h3><div><p data-en="Small tools that run right in the browser.">打开浏览器就能用的小工具。</p><ul class="tags hx dark"><li class="chip">Danmu Deck</li><li class="chip" data-en="Schedule Roast">课表值得上么</li><li class="chip">ONI Tools</li><li class="chip">SPEED</li></ul></div></a>
+            <h3 data-en="Tools">工具站</h3><div><p data-en="Small tools that run right in the browser.">打开浏览器就能用的小工具。</p><ul class="tags hx dark"><li class="chip">Danmu Deck</li><li class="chip" data-en="Schedule Roast">课表毒舌评价师</li><li class="chip">ONI Tools</li><li class="chip">SPEED</li></ul></div></a>
           <a class="panel pn-2" href="go.html#apps"><span class="ghost" aria-hidden="true">02</span><div class="top micro"><span>02 · Apps</span><span>↗</span></div>
             <h3 data-en="Apps">应用</h3><div><p data-en="Native macOS apps, CLI tools and Flutter components.">macOS 原生应用、命令行工具和 Flutter 组件。</p><ul class="tags hx"><li class="chip">Mailingo</li><li class="chip">hexsnap</li><li class="chip">text_counter</li></ul></div></a>
           <a class="panel pn-3" href="go.html#work"><span class="ghost" aria-hidden="true">03</span><div class="top micro"><span>03 · Work</span><span>↗</span></div>
             <h3 data-en="Work">作品与比赛</h3><div><p data-en="Hackathons, course projects and complete product prototypes.">黑客松、课程项目和完整的产品原型。</p><ul class="tags hx dark"><li class="chip">NASA Space Apps</li><li class="chip">BuildLah</li><li class="chip">EE6008</li></ul></div></a>
           <a class="panel pn-4" href="go.html#read"><span class="ghost" aria-hidden="true">04</span><div class="top micro"><span>04 · Blog</span><span>↗</span></div>
-            <h3 data-en="Blog">博客</h3><div><p data-en="Tech notes, course logs and everyday writing.">技术笔记、课程记录和生活随笔。</p><ul class="tags hx"><li class="chip">blog.hexwarrior6.top</li></ul></div></a>
-          <a class="panel pn-5" href="#"><span class="ghost" aria-hidden="true">05</span><div class="top micro"><span>05 · Film</span><span>↗</span></div>
-            <h3 data-en="Film">影像</h3><div><p data-en="Photography and vlogs. Sample photo from Unsplash.">摄影与 Vlog。示例照片来自 Unsplash。</p></div></a>
-          <a class="panel pn-6" href="#"><span class="ghost" aria-hidden="true">06</span><div class="top micro"><span>06 · Design</span><span>↗</span></div>
-            <h3 data-en="Design">设计系统</h3><div><p data-en="Hex6 VI and the Cut Frost components. This site is their specimen.">Hex6 VI 与 Cut Frost 组件库，这个网站本身就是它的样张。</p><div class="sw" aria-hidden="true"><b style="background:#080B0C"></b><b style="background:#F7F5EF"></b><b style="background:#FF6A2B"></b><b style="background:#3A4652"></b></div></div></a>
+            <h3 data-en="Blog">博客</h3><div><p data-en="Tech notes, course logs and everyday writing.">技术笔记、课程记录和生活随笔。</p><ul class="tags hx"><li class="chip">hexwarrior6.github.io</li></ul></div></a>
+          <div class="panel pn-5"><span class="ghost" aria-hidden="true">05</span><div class="top micro"><span>05 · Film</span></div>
+            <h3 data-en="Film">影像</h3><div><p data-en="Photography and vlogs. Sample photo from Unsplash.">摄影与 Vlog。示例照片来自 Unsplash。</p></div></div>
+          <div class="panel pn-6"><span class="ghost" aria-hidden="true">06</span><div class="top micro"><span>06 · Design</span></div>
+            <h3 data-en="Design">设计系统</h3><div><p data-en="Hex6 VI and the Cut Frost components. This site is their specimen.">Hex6 VI 与 Cut Frost 组件库，这个网站本身就是它的样张。</p><div class="sw" aria-hidden="true"><b style="background:#080B0C"></b><b style="background:#F7F5EF"></b><b style="background:#FF6A2B"></b><b style="background:#3A4652"></b></div></div></div>
         </div>
       </div>
       <div class="u-foot micro" aria-hidden="true"><span>Tools</span><span class="rail"><i></i></span><span>Design</span></div>
@@ -272,15 +269,12 @@
       <div class="stage">
         <div class="w-label micro" aria-hidden="true"><span>Selected work</span><span>01 / 03</span></div>
         <div class="w-frame seg">
-          <div class="w-visual seg" aria-hidden="true"><div class="mail">
-            <div class="pane"><i style="width:92%"></i><i style="width:76%"></i><i style="width:84%"></i><i style="width:60%"></i><i style="width:88%"></i></div>
-            <div class="pane tr"><i class="seg" style="width:90%;--a:.5"></i><i class="seg" style="width:72%;--a:.58"></i><i class="seg" style="width:86%;--a:.66"></i><i class="seg" style="width:58%;--a:.74"></i><i class="seg" style="width:84%;--a:.82"></i></div>
-          </div></div>
+          <div class="w-visual seg" aria-hidden="true"><div class="shot"><img src="assets/shots/hexwarrior6-github-io-mailingo.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
           <div class="w-copy seg">
             <div class="meta micro"><span>macOS App</span><span>Swift</span><span>Open source</span></div>
             <h3 id="w1">Mailingo</h3>
             <p data-en="A translation window beside Apple Mail that mirrors the original layout line by line.">Apple Mail 旁边的翻译窗口，原文和译文按同样的版式一一对照。</p>
-            <div class="actions hx"><a class="action" href="#"><span data-en="Learn more">了解</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="#">GitHub</a></div>
+            <div class="actions hx"><a class="action" href="https://hexwarrior6.github.io/mailingo/"><span data-en="Learn more">了解</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="https://github.com/hexwarrior6/mailingo">GitHub</a></div>
           </div>
         </div>
       </div>
@@ -290,13 +284,12 @@
       <div class="stage">
         <div class="w-label micro" aria-hidden="true"><span>Selected work</span><span>02 / 03</span></div>
         <div class="w-frame seg">
-          <div class="w-visual seg" aria-hidden="true"><div class="mars"><div class="ter"></div>
-            <svg viewBox="0 0 400 250" preserveAspectRatio="none"><path class="seg" pathLength="1" d="M20 220 H150 L220 128 H372" fill="none" stroke="#FF6A2B" stroke-width="4"/><rect class="seg" x="364" y="120" width="16" height="16" fill="#FF6A2B"/></svg></div></div>
+          <div class="w-visual seg" aria-hidden="true"><div class="shot"><img src="assets/shots/mars-survival-guide-green-vercel-app.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
           <div class="w-copy seg">
             <div class="meta micro"><span>NASA Space Apps 2026</span><span>Web</span></div>
             <h3 id="w2">Mars Survival Guide</h3>
             <p data-en="Plan Mars walks on real NASA terrain and simulate the whole mission.">在真实的 NASA 火星地形上规划出舱行走，并模拟整个任务。</p>
-            <div class="actions hx dark"><a class="action" href="#"><span data-en="Open">打开</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="#">GitHub</a></div>
+            <div class="actions hx dark"><a class="action" href="https://mars-survival-guide-green.vercel.app"><span data-en="Open">打开</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="https://github.com/hexwarrior6/mars-survival-guide">GitHub</a></div>
           </div>
         </div>
       </div>
@@ -306,12 +299,12 @@
       <div class="stage">
         <div class="w-label micro" aria-hidden="true"><span>Selected work</span><span>03 / 03</span></div>
         <div class="w-frame seg">
-          <div class="w-visual seg" aria-hidden="true"><div class="op"><b class="seg">999</b><i class="seg" style="bottom:12%;--a:.5"></i><i class="seg" style="bottom:24%;--a:.58"></i><i class="seg" style="bottom:36%;--a:.66"></i></div></div>
+          <div class="w-visual seg" aria-hidden="true"><div class="shot"><img src="assets/shots/999-operator-sg-vercel-app.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
           <div class="w-copy seg">
             <div class="meta micro"><span>AI Game</span><span>Singapore</span></div>
             <h3 id="w3">999 Operator SG</h3>
             <p data-en="An AI emergency-dispatch simulation game set in Singapore.">以新加坡为背景的 AI 急救调度模拟游戏。</p>
-            <div class="actions hx on-orange"><a class="action" href="#"><span data-en="Play">开始玩</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="#">GitHub</a></div>
+            <div class="actions hx on-orange"><a class="action" href="https://999-operator-sg.vercel.app"><span data-en="Play">开始玩</span><span data-icon="up" aria-hidden="true"></span></a><a class="quiet" href="https://github.com/hexwarrior6/999-operator-sg">GitHub</a></div>
           </div>
         </div>
       </div>
@@ -320,24 +313,27 @@
 
   <section id="feed" class="feed hx dark" aria-labelledby="feed-title">
     <div class="feed-head">
-      <div><h2 id="feed-title" class="disp" data-en="Latest">最近在做</h2><p data-en="Posts, releases, film and design updates by date. Sample content below.">博客、发布、影像和设计更新按时间排列。以下为示意内容。</p></div>
-      <div class="strip" role="group" aria-label="按类型筛选" data-en-aria-label="Filter by type"><button type="button" value="all" aria-pressed="true" data-en="All">全部</button><button type="button" value="blog" data-en="Blog">博客</button><button type="button" value="release" data-en="Releases">发布</button><button type="button" value="film" data-en="Film">影像</button><button type="button" value="work" data-en="Work">作品</button></div>
+      <div><h2 id="feed-title" class="disp" data-en="Latest">最近在做</h2><p data-en="Work, releases and blog posts, newest first.">作品、发布和博客文章，按时间排列。</p></div>
+      <div class="strip" role="group" aria-label="按类型筛选" data-en-aria-label="Filter by type"><button type="button" value="all" aria-pressed="true" data-en="All">全部</button><button type="button" value="work" data-en="Work">作品</button><button type="button" value="release" data-en="Releases">发布</button><button type="button" value="blog" data-en="Blog">博客</button></div>
     </div>
-    <div class="rows">
-      <a class="row" href="#"><time>2026.12</time><span class="type" data-en="Release">发布</span><h4 data-en="Cut Frost Web UI 0.2.0<small>@hexwarrior6/web-ui, native HTML, CSS and ES module components</small>">Cut Frost Web UI 0.2.0<small>@hexwarrior6/web-ui，原生 HTML、CSS 和 ES 模块组件库</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="row" href="#"><time>2026.12</time><span class="type" data-en="Design">设计</span><h4 data-en="Hex6 VI 0.3.0: five motion roles<small>Cover, title, chapter, label and sign-off</small>">Hex6 VI 0.3.0：五种动效角色<small>封面、主标题、章节、信息小标题和片尾署名</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="row" href="#"><time>2026.11</time><span class="type" data-en="Work">作品</span><h4 data-en="CareDelta<small>A source-backed clinical change radar for safer handoffs</small>">CareDelta<small>有出处可查的临床变更雷达，让交接班更安全</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="row" href="#"><time>2026.11</time><span class="type" data-en="Film">影像</span><h4 data-en="Slowly, along the mountain road<small>Vlog · sample title</small>">沿着山路，慢慢走<small>Vlog · 示意标题</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="row" href="#"><time>2026.10</time><span class="type" data-en="Blog">博客</span><h4 data-en="Blog post title<small>Synced from the Chirpy blog RSS</small>">博客文章标题<small>从 Chirpy 博客的 RSS 同步</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="row" href="#"><time>2026.09</time><span class="type" data-en="Tool">工具</span><h4 data-en="Danmu Deck<small>A DPlayer-based player that reads XML danmaku files</small>">Danmu Deck<small>基于 DPlayer 的弹幕播放器，可以直接播放 XML 弹幕文件</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="rows" id="feed-rows">
+      <a class="row" href="https://www.npmjs.com/package/@hexwarrior6/web-ui" data-type="release"><time>2026.12</time><span class="type" data-en="Release">发布</span><h4 data-en="Cut Frost Web UI 0.2.0&lt;small&gt;@hexwarrior6/web-ui, native HTML, CSS and ES module components&lt;/small&gt;">Cut Frost Web UI 0.2.0<small>@hexwarrior6/web-ui，原生 HTML、CSS 和 ES 模块组件库</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="https://999-operator-sg.vercel.app" data-type="work"><time>2026.11</time><span class="type" data-en="Work">作品</span><h4 data-en="999 Operator SG&lt;small&gt;An AI emergency-dispatch simulation game set in Singapore&lt;/small&gt;">999 Operator SG<small>以新加坡为背景的 AI 急救调度模拟游戏</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="https://mars-survival-guide-green.vercel.app" data-type="work"><time>2026.11</time><span class="type" data-en="Work">作品</span><h4 data-en="Mars Survival Guide&lt;small&gt;NASA Space Apps 2026: plan Mars walks on real terrain&lt;/small&gt;">Mars Survival Guide<small>NASA Space Apps 2026，在真实火星地形上规划出舱行走</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="https://drive-thru-survivors.vercel.app" data-type="work"><time>2026.10</time><span class="type" data-en="Work">作品</span><h4 data-en="Drive-Thru Survivors&lt;small&gt;A drive-thru survival game&lt;/small&gt;">Drive-Thru Survivors<small>得来速幸存者</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="https://caredelta-frontend.vercel.app" data-type="work"><time>2026.09</time><span class="type" data-en="Work">作品</span><h4 data-en="CareDelta&lt;small&gt;A source-backed clinical change radar for safer handoffs&lt;/small&gt;">CareDelta<small>有出处可查的临床变更雷达，让交接班更安全</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="https://hexwarrior6.github.io/posts/ubuntu-%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2-overleaf-%E7%A4%BE%E5%8C%BA%E7%89%88%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97/" data-type="blog"><time>2026.05</time><span class="type" data-en="Blog">博客</span><h4 data-en="Self-hosting Overleaf Community on Ubuntu&lt;small&gt;Docker setup, core config and LAN access · in Chinese&lt;/small&gt;">Ubuntu 本地部署 Overleaf 社区版<small>用 Docker 部署 Overleaf，含核心配置与局域网访问</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="https://hexwarrior6.github.io/posts/wsl2-%E4%B8%AD-docker-%E6%97%A0%E6%B3%95%E6%8B%89%E5%8F%96%E9%95%9C%E5%83%8F-tls-handshake-timeout-%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/" data-type="blog"><time>2026.05</time><span class="type" data-en="Blog">博客</span><h4 data-en="Fixing Docker pull timeouts in WSL2&lt;small&gt;When docker pull fails with a TLS handshake timeout · in Chinese&lt;/small&gt;">WSL2 中 Docker 拉取镜像超时<small>解决 docker pull 报 TLS handshake timeout 的问题</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="row" href="https://hexwarrior6.github.io/posts/windows-wsl2-%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/" data-type="blog"><time>2026.04</time><span class="type" data-en="Blog">博客</span><h4 data-en="A complete guide to WSL2 on Windows&lt;small&gt;Distros, file sharing, GUI, GPU passthrough, networking and Docker · in Chinese&lt;/small&gt;">Windows WSL2 安装与配置完全指南<small>多发行版、文件互访、图形界面、显卡直通、网络与 Docker</small></h4><span class="arrow" aria-hidden="true">↗</span></a>
     </div>
+    <p class="feed-more"><a class="quiet" href="https://hexwarrior6.github.io"><span data-en="All posts">全部文章</span><span data-icon="up" aria-hidden="true"></span></a></p>
   </section>
 
   <section id="contact" class="scene s-end" aria-labelledby="end-title">
     <div class="stage">
       <div class="end-wipe seg" aria-hidden="true"></div>
       <div class="end-copy seg">
-        <div><h2 id="end-title" class="disp" data-en="Let&#39;s make something.">一起做点什么？</h2><div class="links"><a href="#">GitHub</a><a href="#" data-en="Email">邮箱</a><a href="#">Bilibili</a><a href="#">RSS</a></div></div>
+        <div><h2 id="end-title" class="disp" data-en="Let&#39;s make something.">一起做点什么？</h2><div class="links"><a href="https://github.com/hexwarrior6">GitHub</a><a href="https://hexwarrior6.github.io" data-en="Blog">博客</a><a href="#" data-en="Email">邮箱</a><a href="#">Bilibili</a><a href="https://hexwarrior6.github.io/feed.xml">RSS</a></div></div>
         <div class="hx on-orange"><a class="action" href="#"><span data-en="Get in touch">联系我</span><span data-icon="up" aria-hidden="true"></span></a></div>
       </div>
       <div class="end-mark seg"><img src="assets/wordmark-mono-dark.svg" alt="Hex6" width="930" height="300"></div>
@@ -365,6 +361,13 @@
     addEventListener('resize', update);
     update();
   }
+</script>
+<script>
+  // Feed filter: the Cut Frost strip reports the chosen value; rows carry data-type.
+  document.querySelector('.feed .strip').addEventListener('hx-change', e => {
+    const v = e.detail.value;
+    for (const r of document.querySelectorAll('#feed-rows .row')) r.hidden = v !== 'all' && r.dataset.type !== v;
+  });
 </script>
 <script src="site.js"></script>
 <script type="module" src="ui.js"></script>
